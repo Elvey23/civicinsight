@@ -1,6 +1,6 @@
 # Project status
 
-**Last updated:** 15 December 2026 (end of the first Claude Code implementation session)
+**Last updated:** 15 December 2026 (second session: independent re-verification of Phases 0–2)
 **Current phase:** Phase 2 complete (AI implementation). Candidate exercises for Phases 1–2 not yet started. Phase 3 (Excel) is next.
 **Target completion:** before 27 December 2026. **Application deadline:** 3 January 2027, 23:59.
 
@@ -54,8 +54,13 @@ These figures are **synthetic** and describe the simulation only.
 
 ## Tests
 
-Command: `.venv/bin/python -m pytest -q`
-Result: **79 passed, 0 failed, 0 warnings** (about 3.3 s), on the final run of this session.
+Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
+Result: **79 passed, 0 failed, 0 warnings** (about 3.3 s). Re-run on 15 Dec 2026 (second session) with the same result.
+
+**Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
+new venv, `pip install -r requirements.txt`, `python -m src.run_pipeline`. Result: 79 passed, 0 failed, and
+`git status` showed no changes, so the regenerated outputs are byte-identical to the committed
+ones. A repeat run in the working copy was also byte-identical. Windows has not been tested.
 Files: `test_generation.py` (16), `test_validation.py` (26), `test_metrics.py` (15), `test_pipeline.py` (22).
 One test failed during development (`test_model_exports_match_database`). The test was wrong:
 pandas' default CSV reading turned blanks into floats. The test was corrected to inspect the
@@ -71,10 +76,12 @@ raw text, and the code was not changed. Coverage percentage has not been measure
 ## Candidate participation so far
 
 None yet. All work so far is AI implementation and is labelled as such. Your exercises are in
-`docs/USER_EXERCISES.md`.
+`docs/USER_EXERCISES.md`. Plain-language concept explanations are in `docs/CONCEPTS_EXPLAINED.md`
+(reading material only, so no learning objective is marked complete).
 
 ## Next actions
 
 1. **Elvis (about 45 min):** Session 1 in `docs/USER_EXERCISES.md` (P1-1 run the pipeline, P1-2 trace a record).
 2. **Elvis (decision):** tell Claude which Power BI option (B1) is available to you, and whether to proceed with installing QGIS (B2).
-3. **Claude (next session):** Phase 3. Generate the Excel workbook inputs and formatted workbook, and write `excel/BUILD_GUIDE.md` (pivot tables, XLOOKUP, COUNTIFS/SUMIFS, conditional formatting, reconciliation). Prepare the Power BI model specification, DAX measures and build guide in parallel, so they're ready when B1 is resolved.
+3. **Codex:** independent review of the core Python/SQL pipeline (Phases 0–2 are ready for it).
+4. **Claude (next session):** Phase 3. Generate the Excel workbook inputs and formatted workbook, and write `excel/BUILD_GUIDE.md` (pivot tables, XLOOKUP, COUNTIFS/SUMIFS, conditional formatting, reconciliation). Prepare the Power BI model specification, DAX measures and build guide in parallel, so they're ready when B1 is resolved.

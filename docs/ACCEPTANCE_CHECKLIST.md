@@ -21,7 +21,7 @@ evidence.
 | 13 | Genuine QGIS analysis; geographic joins reconcile | BLOCKED / PARTIAL | Official boundaries verified. Join keys tested. QGIS not installed (B2). |
 | 14 | Management report from actual outputs | PENDING | Phase 6 (needs candidate interpretation) |
 | 15 | Executed passing tests | PASS | 79 passed, 0 failed (see PROJECT_STATUS) |
-| 16 | Verified setup and reproduction instructions | PARTIAL | Run from the existing venv. A fresh-clone install has not yet been tested. |
+| 16 | Verified setup and reproduction instructions | PASS (macOS) · Windows untested | 15 Dec 2026: fresh `git clone` into a temporary folder, new venv, `pip install -r requirements.txt`, `python -m src.run_pipeline`. Result: 79 passed, and the regenerated outputs were byte-identical to the committed ones (`git status` clean). Not yet tried on Windows. |
 | 17 | Complete README | PARTIAL | Phases 0–2 documented. GUI sections pending. |
 | 18 | Synthetic disclaimers present | PASS | README, data dictionary, ward summary `data_note`, simulated return label, DQ report |
 | 19 | No confidential information | PASS | Only specified fields generated. `test_no_personal_data_patterns`. CV git-ignored. |

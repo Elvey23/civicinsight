@@ -17,6 +17,10 @@ self-assessment.
 | Testing | Independent fixtures vs comparing two implementations | `tests/` | | | P1-4 |
 | Excel / Power BI / QGIS | — | — | | | Phases 3–5 |
 
+Plain-language explanations of the Phase 0–2 concepts (ETL, quarantine, keys, star schema,
+joins, KPIs, backlog reconciliation, why SQLite, role relevance) are in
+`docs/CONCEPTS_EXPLAINED.md`. Reading them does not count as completing anything.
+
 ## Phase 1: Data engineering foundation
 
 **What and why.** The pipeline turns a messy system extract into trusted, analysable data, and

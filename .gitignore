@@ -23,3 +23,6 @@ private/
 # Job-application reference notes: kept locally for context, not committed
 # (they contain a third party's contact details). See DECISION_LOG D24.
 docs/reference/
+
+# Personal Claude Code settings for this machine
+.claude/settings.local.json
