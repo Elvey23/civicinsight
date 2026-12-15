@@ -1,0 +1,68 @@
+source_row,case_id,rule_id,rule_name,field,value
+18,CI25-001845,DQ02,conflicting_duplicate_id,case_id,CI25-001845
+112,CI25-001971,DQ02,conflicting_duplicate_id,case_id,CI25-001971
+215,CI25-005039,DQ02,conflicting_duplicate_id,case_id,CI25-005039
+216,CI25-003842,DQ01,missing_mandatory_value,intervention_type,
+576,CI25-000024,DQ01,missing_mandatory_value,case_type,
+631,CI25-003108,DQ06,invalid_ward_code,ward_code,UNKNOWN
+667,CI25-004786,DQ08,invalid_target_days,target_days,3.5
+719,CI25-001170,DQ01,missing_mandatory_value,case_type,
+791,CI25-002108,DQ06,invalid_ward_code,ward_code,E0501136
+828,CI25-004224,DQ02,conflicting_duplicate_id,case_id,CI25-004224
+871,CI25-003619,DQ01,missing_mandatory_value,outcome,
+920,CI25-003802,DQ10,status_closure_inconsistent,case_status,Closed
+976,CI25-004204,DQ02,conflicting_duplicate_id,case_id,CI25-004204
+998,CI25-000262,DQ06,invalid_ward_code,ward_code,E0501136
+1079,CI25-004122,DQ10,status_closure_inconsistent,case_status,Closed
+1122,CI25-004947,DQ10,status_closure_inconsistent,case_status,Closed
+1128,CI25-001025,DQ06,invalid_ward_code,ward_code,E05O11361
+1222,CI25-005039,DQ02,conflicting_duplicate_id,case_id,CI25-005039
+1246,CI25-002068,DQ03,invalid_date,received_date,10/06/2025
+1366,CI25-001605,DQ10,status_closure_inconsistent,case_status,Closed
+1388,CI25-002255,DQ11,date_outside_extract,received_date,2026-01-16
+1436,CI25-001693,DQ05,invalid_case_type,case_type,Age-restricted sales
+1677,CI25-004204,DQ02,conflicting_duplicate_id,case_id,CI25-004204
+1798,CI25-000116,DQ01,missing_mandatory_value,service_category,
+2230,CI25-003742,DQ09,closure_before_receipt,closed_date,2025-09-25
+2268,CI25-004834,DQ08,invalid_target_days,target_days,-5
+2327,CI25-000857,DQ09,closure_before_receipt,closed_date,2025-03-07
+2328,CI25-000799,DQ10,status_closure_inconsistent,case_status,In progress
+2329,CI25-003861,DQ11,date_outside_extract,received_date,2026-01-07
+2380,CI25-003166,DQ05,invalid_case_type,case_type,Noise nuisance
+2424,CI25-001994,DQ05,invalid_case_type,case_type,Counterfeit goods
+2459,CI25-000268,DQ06,invalid_ward_code,ward_code,UNKNOWN
+2570,CI25-003776,DQ01,missing_mandatory_value,ward_code,
+2677,CI25-002523,DQ04,invalid_service_category,service_category,Parking Enforcement
+2748,CI25-003411,DQ01,missing_mandatory_value,case_status,
+2770,CI25-000419,DQ11,date_outside_extract,received_date,2026-01-17
+2840,CI25-004344,DQ09,closure_before_receipt,closed_date,2025-10-29
+2988,CI25-004162,DQ10,status_closure_inconsistent,case_status,In progress
+3126,CI25-001076,DQ09,closure_before_receipt,closed_date,2025-03-20
+3202,CI25-002386,DQ10,status_closure_inconsistent,case_status,Closed
+3493,CI25-004101,DQ01,missing_mandatory_value,received_date,
+3496,CI25-001971,DQ02,conflicting_duplicate_id,case_id,CI25-001971
+3515,CI25-001833,DQ10,status_closure_inconsistent,case_status,In progress
+3574,CI25-002483,DQ06,invalid_ward_code,ward_code,E05O11361
+3593,CI25-004478,DQ09,closure_before_receipt,closed_date,2025-11-08
+3612,CI25-003327,DQ04,invalid_service_category,service_category,Parking Enforcement
+3673,CI25-004009,DQ01,missing_mandatory_value,received_date,
+3697,CI25-000684,DQ04,invalid_service_category,service_category,Parking Enforcement
+3762,CI25-001115,DQ03,invalid_date,closed_date,2025-13-31
+3767,CI25-000781,DQ03,invalid_date,received_date,2025-02-30
+3849,CI25-001145,DQ03,invalid_date,received_date,31/03/2025
+3901,CI25-005021,DQ11,date_outside_extract,received_date,2026-01-09
+3967,CI25-000741,DQ09,closure_before_receipt,closed_date,2025-02-26
+3998,CI25-001647,DQ09,closure_before_receipt,closed_date,2025-05-05
+4004,CI25-000649,DQ08,invalid_target_days,target_days,ten
+4063,CI25-002314,DQ03,invalid_date,closed_date,2025-13-11
+4131,CI25-001845,DQ02,conflicting_duplicate_id,case_id,CI25-001845
+4149,CI25-001398,DQ08,invalid_target_days,target_days,0
+4330,CI25-004193,DQ09,closure_before_receipt,closed_date,2025-10-12
+4334,CI25-004035,DQ01,missing_mandatory_value,service_category,
+4338,CI25-004224,DQ02,conflicting_duplicate_id,case_id,CI25-004224
+4572,CI25-000807,DQ10,status_closure_inconsistent,case_status,Closed
+4826,CI25-000500,DQ01,missing_mandatory_value,priority,
+4858,CI25-003561,DQ06,invalid_ward_code,ward_code,WARD-99
+4956,CI25-001109,DQ06,invalid_ward_code,ward_code,WARD-99
+5016,CI25-004541,DQ03,invalid_date,received_date,2025-02-30
+5049,CI25-002593,DQ01,missing_mandatory_value,target_days,

@@ -1,0 +1,33 @@
+ward_code,ward_name,lad_code,boundary_vintage,received,resolved,outstanding_at_snapshot,overdue_outstanding_at_snapshot,within_target_pct,received_lic,received_env,received_hsg,received_nbh,received_ecr,received_fhs,received_tst,data_note
+E05011350,Ancoats & Beswick,E08000003,December 2025,161,153,8,1,79.7,7,45,22,31,37,6,13,SYNTHETIC - unadjusted counts
+E05011351,Ardwick,E08000003,December 2025,258,248,10,4,75.8,31,35,54,32,71,20,15,SYNTHETIC - unadjusted counts
+E05011352,Baguley,E08000003,December 2025,68,64,4,1,75.0,15,9,17,9,9,2,7,SYNTHETIC - unadjusted counts
+E05011353,Brooklands,E08000003,December 2025,85,84,1,0,81.0,4,15,20,16,21,8,1,SYNTHETIC - unadjusted counts
+E05011354,Burnage,E08000003,December 2025,75,71,4,1,83.1,4,19,11,10,16,9,6,SYNTHETIC - unadjusted counts
+E05011355,Charlestown,E08000003,December 2025,190,179,11,3,74.9,27,27,44,34,27,17,14,SYNTHETIC - unadjusted counts
+E05011356,Cheetham,E08000003,December 2025,276,262,14,2,78.2,20,39,64,62,51,14,26,SYNTHETIC - unadjusted counts
+E05011357,Chorlton,E08000003,December 2025,440,422,18,2,79.9,40,70,72,120,64,39,35,SYNTHETIC - unadjusted counts
+E05011358,Chorlton Park,E08000003,December 2025,173,163,10,2,80.4,15,35,31,17,25,17,33,SYNTHETIC - unadjusted counts
+E05011359,Clayton & Openshaw,E08000003,December 2025,283,273,10,2,72.9,28,57,58,23,78,19,20,SYNTHETIC - unadjusted counts
+E05011360,Crumpsall,E08000003,December 2025,96,90,6,4,81.1,12,13,19,21,14,15,2,SYNTHETIC - unadjusted counts
+E05011361,Deansgate,E08000003,December 2025,405,380,25,4,74.2,55,75,76,61,83,34,21,SYNTHETIC - unadjusted counts
+E05011362,Didsbury East,E08000003,December 2025,236,220,16,2,75.9,28,54,54,22,40,20,18,SYNTHETIC - unadjusted counts
+E05011363,Didsbury West,E08000003,December 2025,71,67,4,1,74.6,6,15,17,9,15,3,6,SYNTHETIC - unadjusted counts
+E05011364,Fallowfield,E08000003,December 2025,324,311,13,1,79.4,49,59,45,51,74,20,26,SYNTHETIC - unadjusted counts
+E05011365,Gorton & Abbey Hey,E08000003,December 2025,52,51,1,0,76.5,6,5,8,9,21,2,1,SYNTHETIC - unadjusted counts
+E05011366,Harpurhey,E08000003,December 2025,69,66,3,0,81.8,9,6,17,9,20,4,4,SYNTHETIC - unadjusted counts
+E05011367,Higher Blackley,E08000003,December 2025,39,38,1,0,65.8,5,8,3,11,8,3,1,SYNTHETIC - unadjusted counts
+E05011368,Hulme,E08000003,December 2025,53,52,1,0,73.1,2,6,10,8,16,7,4,SYNTHETIC - unadjusted counts
+E05011369,Levenshulme,E08000003,December 2025,99,93,6,3,83.9,12,11,17,13,22,17,7,SYNTHETIC - unadjusted counts
+E05011370,Longsight,E08000003,December 2025,141,134,7,2,74.6,15,24,30,28,25,5,14,SYNTHETIC - unadjusted counts
+E05011371,Miles Platting & Newton Heath,E08000003,December 2025,101,96,5,0,79.2,8,19,18,12,23,11,10,SYNTHETIC - unadjusted counts
+E05011372,Moss Side,E08000003,December 2025,307,290,17,4,77.6,33,68,65,46,49,23,23,SYNTHETIC - unadjusted counts
+E05011373,Moston,E08000003,December 2025,98,93,5,2,69.9,13,29,15,16,17,4,4,SYNTHETIC - unadjusted counts
+E05011374,Northenden,E08000003,December 2025,92,89,3,1,80.9,8,14,19,14,23,10,4,SYNTHETIC - unadjusted counts
+E05011375,Old Moat,E08000003,December 2025,148,141,7,2,75.2,19,46,20,10,20,20,13,SYNTHETIC - unadjusted counts
+E05011376,Piccadilly,E08000003,December 2025,155,151,4,1,75.5,6,50,28,20,25,14,12,SYNTHETIC - unadjusted counts
+E05011377,Rusholme,E08000003,December 2025,177,166,11,6,80.1,20,46,17,31,36,11,16,SYNTHETIC - unadjusted counts
+E05011378,Sharston,E08000003,December 2025,97,93,4,0,74.2,4,24,19,15,19,9,7,SYNTHETIC - unadjusted counts
+E05011379,Whalley Range,E08000003,December 2025,47,45,2,0,73.3,4,7,13,10,10,1,2,SYNTHETIC - unadjusted counts
+E05011380,Withington,E08000003,December 2025,102,97,5,0,81.4,11,14,21,21,20,13,2,SYNTHETIC - unadjusted counts
+E05011381,Woodhouse Park,E08000003,December 2025,82,77,5,0,79.2,12,16,10,17,16,7,4,SYNTHETIC - unadjusted counts

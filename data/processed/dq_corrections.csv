@@ -1,0 +1,26 @@
+source_row,case_id,field,original_value,corrected_value,correction
+951,CI25-000951,service_category,environmental protection ,Environmental Protection,trimmed whitespace and standardised letter case
+1137,CI25-001136,service_category,environmental protection ,Environmental Protection,trimmed whitespace and standardised letter case
+2606,CI25-002602,service_category,trading standards ,Trading Standards,trimmed whitespace and standardised letter case
+3573,CI25-003557,service_category,environmental protection ,Environmental Protection,trimmed whitespace and standardised letter case
+4289,CI25-004272,service_category,environmental protection ,Environmental Protection,trimmed whitespace and standardised letter case
+131,CI25-000131,ward_code,  E05011359 ,E05011359,trimmed whitespace
+370,CI25-000370,ward_code,e05011355,E05011355,standardised letter case
+615,CI25-000616,ward_code,e05011378,E05011378,standardised letter case
+1095,CI25-001094,ward_code,  E05011355 ,E05011355,trimmed whitespace
+1430,CI25-001427,ward_code,e05011358,E05011358,standardised letter case
+2401,CI25-002398,ward_code,e05011361,E05011361,standardised letter case
+2522,CI25-002518,ward_code,  E05011357 ,E05011357,trimmed whitespace
+2525,CI25-002521,ward_code,e05011361,E05011361,standardised letter case
+3294,CI25-003281,ward_code,  E05011368 ,E05011368,trimmed whitespace
+3712,CI25-003693,ward_code,  E05011354 ,E05011354,trimmed whitespace
+84,CI25-000084,priority,MEDIUM,Medium,standardised letter case
+134,CI25-000134,priority,LOW,Low,standardised letter case
+707,CI25-000707,priority,HIGH,High,standardised letter case
+3267,CI25-003254,priority,MEDIUM,Medium,standardised letter case
+3572,CI25-003556,priority,MEDIUM,Medium,standardised letter case
+1640,CI25-001636,case_status,closed,Closed,standardised letter case
+3547,CI25-003531,case_status,closed,Closed,standardised letter case
+3878,CI25-003859,case_status,closed,Closed,standardised letter case
+4999,CI25-004979,case_status,in progress,In progress,standardised letter case
+5060,CI25-005040,case_status,open,Open,standardised letter case

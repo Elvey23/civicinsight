@@ -1,0 +1,131 @@
+{
+  "_comment": "CivicInsight configuration. ALL services, targets, rates and patterns below are SYNTHETIC simulation parameters. They do not describe Manchester City Council or any real service.",
+  "seed": 20251231,
+  "n_valid_cases": 5000,
+  "period_start": "2025-01-01",
+  "period_end": "2025-12-31",
+  "snapshot_date": "2025-12-31",
+  "opening_backlog_assumption": "Simulation starts empty on 1 January 2025: no cases received before the period, so opening backlog is zero.",
+  "case_id_prefix": "CI25-",
+
+  "geography": {
+    "source_attributes": "data/geography/source/manchester_wards_dec2025_attributes.json",
+    "source_boundaries": "data/geography/source/manchester_wards_dec2025_bgc.geojson",
+    "ward_reference": "data/geography/manchester_wards_dec2025.csv",
+    "lad_code": "E08000003",
+    "lad_name": "Manchester",
+    "expected_ward_count": 32,
+    "boundary_vintage": "December 2025",
+    "source_dataset": "Wards (December 2025) Boundaries UK BGC (ONS WD_DEC_2025_UK_BGC)"
+  },
+
+  "domains": {
+    "priority": ["High", "Medium", "Low"],
+    "case_status": ["Open", "In progress", "Closed"],
+    "open_statuses": ["Open", "In progress"],
+    "intervention_type": ["Awaiting assessment", "No action required", "Advice", "Warning letter", "Inspection", "Formal notice", "Fixed penalty notice", "Prosecution referral"],
+    "outcome": ["Pending", "Compliance achieved", "No breach found", "Enforcement action completed", "Closed without resolution"]
+  },
+
+  "simulation": {
+    "priority_on_time_adjustment": {"High": 0.04, "Medium": 0.0, "Low": -0.03},
+    "stalled_case_probability": 0.025,
+    "weekend_receipt_weight": 0.35,
+    "new_case_awaiting_assessment_days": 2,
+    "outcome_weights_by_intervention": {
+      "No action required":   {"No breach found": 85, "Compliance achieved": 15},
+      "Advice":               {"Compliance achieved": 70, "No breach found": 15, "Closed without resolution": 15},
+      "Warning letter":       {"Compliance achieved": 65, "Closed without resolution": 20, "Enforcement action completed": 15},
+      "Inspection":           {"Compliance achieved": 55, "No breach found": 25, "Enforcement action completed": 10, "Closed without resolution": 10},
+      "Formal notice":        {"Compliance achieved": 60, "Enforcement action completed": 30, "Closed without resolution": 10},
+      "Fixed penalty notice": {"Enforcement action completed": 85, "Closed without resolution": 15},
+      "Prosecution referral": {"Enforcement action completed": 70, "Closed without resolution": 30}
+    }
+  },
+
+  "services": [
+    {
+      "code": "LIC", "name": "Licensing and Out of Hours", "share": 0.10,
+      "case_types": ["Licensed premises complaint", "Street trading compliance", "Licence condition breach"],
+      "priority_mix": {"High": 0.25, "Medium": 0.50, "Low": 0.25},
+      "target_days": {"High": 5, "Medium": 15, "Low": 30},
+      "on_time_probability": 0.86, "monthly_on_time_override": {},
+      "seasonality": [0.90, 0.85, 0.90, 0.95, 1.00, 1.10, 1.15, 1.15, 1.00, 0.95, 1.00, 1.30],
+      "interventions": {"No action required": 15, "Advice": 30, "Warning letter": 25, "Inspection": 20, "Formal notice": 7, "Prosecution referral": 3}
+    },
+    {
+      "code": "ENV", "name": "Environmental Protection", "share": 0.20,
+      "case_types": ["Noise nuisance", "Odour or smoke nuisance", "Pest control request"],
+      "priority_mix": {"High": 0.20, "Medium": 0.50, "Low": 0.30},
+      "target_days": {"High": 3, "Medium": 10, "Low": 28},
+      "on_time_probability": 0.80, "monthly_on_time_override": {},
+      "seasonality": [0.75, 0.70, 0.80, 0.90, 1.05, 1.30, 1.45, 1.40, 1.05, 0.90, 0.85, 0.85],
+      "interventions": {"No action required": 20, "Advice": 30, "Warning letter": 15, "Inspection": 20, "Formal notice": 13, "Prosecution referral": 2}
+    },
+    {
+      "code": "HSG", "name": "Housing Compliance and Enforcement", "share": 0.18,
+      "case_types": ["Disrepair or hazard", "Damp and mould", "HMO licensing compliance"],
+      "priority_mix": {"High": 0.30, "Medium": 0.45, "Low": 0.25},
+      "target_days": {"High": 7, "Medium": 28, "Low": 56},
+      "on_time_probability": 0.70, "monthly_on_time_override": {"10": 0.48, "11": 0.45, "12": 0.45},
+      "seasonality": [1.30, 1.25, 1.05, 0.90, 0.80, 0.75, 0.75, 0.80, 0.90, 1.10, 1.25, 1.30],
+      "interventions": {"No action required": 10, "Advice": 15, "Inspection": 40, "Formal notice": 30, "Prosecution referral": 5}
+    },
+    {
+      "code": "NBH", "name": "Neighbourhood Compliance", "share": 0.17,
+      "case_types": ["Commercial waste compliance", "Domestic waste presentation", "Highway obstruction"],
+      "priority_mix": {"High": 0.15, "Medium": 0.50, "Low": 0.35},
+      "target_days": {"High": 5, "Medium": 10, "Low": 20},
+      "on_time_probability": 0.84, "monthly_on_time_override": {},
+      "seasonality": [0.95, 0.90, 1.00, 1.00, 1.05, 1.05, 1.05, 1.05, 1.00, 1.00, 0.95, 1.00],
+      "interventions": {"No action required": 15, "Advice": 30, "Warning letter": 25, "Formal notice": 15, "Fixed penalty notice": 15}
+    },
+    {
+      "code": "ECR", "name": "Environmental Crime", "share": 0.20,
+      "case_types": ["Fly-tipping", "Littering", "Graffiti or fly-posting"],
+      "priority_mix": {"High": 0.20, "Medium": 0.50, "Low": 0.30},
+      "target_days": {"High": 3, "Medium": 7, "Low": 14},
+      "on_time_probability": 0.80, "monthly_on_time_override": {"8": 0.55, "9": 0.62},
+      "seasonality": [0.80, 0.80, 0.95, 1.05, 1.10, 1.15, 1.20, 1.75, 1.10, 0.95, 0.85, 0.80],
+      "interventions": {"No action required": 20, "Advice": 10, "Warning letter": 15, "Fixed penalty notice": 45, "Prosecution referral": 10}
+    },
+    {
+      "code": "FHS", "name": "Food, Health and Safety", "share": 0.08,
+      "case_types": ["Food hygiene complaint", "Workplace accident report", "Food standards complaint"],
+      "priority_mix": {"High": 0.35, "Medium": 0.45, "Low": 0.20},
+      "target_days": {"High": 2, "Medium": 10, "Low": 28},
+      "on_time_probability": 0.90, "monthly_on_time_override": {},
+      "seasonality": [1.00, 0.95, 1.00, 1.00, 1.05, 1.10, 1.10, 1.05, 1.00, 0.95, 0.90, 1.00],
+      "interventions": {"No action required": 20, "Advice": 30, "Inspection": 35, "Formal notice": 12, "Prosecution referral": 3}
+    },
+    {
+      "code": "TST", "name": "Trading Standards", "share": 0.07,
+      "case_types": ["Counterfeit goods", "Age-restricted sales", "Unfair trading complaint"],
+      "priority_mix": {"High": 0.20, "Medium": 0.50, "Low": 0.30},
+      "target_days": {"High": 5, "Medium": 20, "Low": 40},
+      "on_time_probability": 0.74, "monthly_on_time_override": {},
+      "seasonality": [0.90, 0.90, 0.95, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.05, 1.20, 1.30],
+      "interventions": {"No action required": 20, "Advice": 35, "Warning letter": 15, "Inspection": 15, "Formal notice": 10, "Prosecution referral": 5}
+    }
+  ],
+
+  "defects": {
+    "_comment": "Deliberately defective records added to the raw extract so validation can be demonstrated and tested.",
+    "exact_duplicate": 15,
+    "conflicting_duplicate_pairs": 5,
+    "missing_mandatory": 12,
+    "invalid_ward": 8,
+    "invalid_category": 6,
+    "closure_before_receipt": 8,
+    "inconsistent_status": 9,
+    "invalid_date": 6,
+    "date_outside_period": 4,
+    "invalid_target_days": 4,
+    "format_variants": 25
+  },
+
+  "analysis": {
+    "investigation_min_resolved": 20,
+    "investigation_gap_percentage_points": 10
+  }
+}

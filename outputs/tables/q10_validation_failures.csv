@@ -1,0 +1,12 @@
+rule_id,rule_name,records_failing,failure_instances
+DQ01,missing_mandatory_value,12,12
+DQ02,conflicting_duplicate_id,10,10
+DQ03,invalid_date,6,6
+DQ04,invalid_service_category,3,3
+DQ05,invalid_case_type,3,3
+DQ06,invalid_ward_code,8,8
+DQ07,invalid_category_value,0,0
+DQ08,invalid_target_days,4,4
+DQ09,closure_before_receipt,8,8
+DQ10,status_closure_inconsistent,9,9
+DQ11,date_outside_extract,4,4

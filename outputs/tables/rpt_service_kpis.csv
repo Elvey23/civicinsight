@@ -1,0 +1,8 @@
+service_code,service_category,received,share_of_received_pct,resolved,outstanding_at_snapshot,overdue_outstanding_at_snapshot,avg_resolution_days,median_resolution_days,within_target_numerator,within_target_denominator,within_target_rate
+ECR,Environmental Crime,995,19.9,975,20,5,7.334358974358975,5.0,711,975,0.7292307692307692
+ENV,Environmental Protection,960,19.2,932,28,7,11.149141630901287,7.0,726,932,0.778969957081545
+FHS,"Food, Health and Safety",404,8.1,392,12,4,7.8188775510204085,4.0,340,392,0.8673469387755102
+HSG,Housing Compliance and Enforcement,934,18.7,826,108,22,22.610169491525422,14.0,565,826,0.6840193704600485
+LIC,Licensing and Out of Hours,528,10.6,503,25,4,11.98807157057654,8.0,433,503,0.8608349900596421
+NBH,Neighbourhood Compliance,808,16.2,790,18,3,9.608860759493671,6.0,649,790,0.8215189873417722
+TST,Trading Standards,371,7.4,341,30,6,20.041055718475075,15.0,253,341,0.7419354838709677

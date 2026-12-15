@@ -1,0 +1,12 @@
+priority,resolution_band,resolved,pct_of_priority
+High,1. 0-7 days,983,87.8
+High,2. 8-28 days,128,11.4
+High,3. 29-90 days,8,0.7
+Medium,1. 0-7 days,1218,51.7
+Medium,2. 8-28 days,937,39.8
+Medium,3. 29-90 days,189,8.0
+Medium,4. Over 90 days,10,0.4
+Low,1. 0-7 days,276,21.5
+Low,2. 8-28 days,709,55.1
+Low,3. 29-90 days,267,20.8
+Low,4. Over 90 days,34,2.6

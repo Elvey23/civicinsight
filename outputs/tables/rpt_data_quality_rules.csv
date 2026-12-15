@@ -1,0 +1,12 @@
+rule_id,rule_name,description,records_failing_rule,records_with_rule_as_primary_reason
+DQ01,missing_mandatory_value,A mandatory field is blank.,12,12
+DQ02,conflicting_duplicate_id,The same case_id appears on records with different content.,10,10
+DQ03,invalid_date,A date is not a real calendar date in YYYY-MM-DD format.,6,6
+DQ04,invalid_service_category,service_category is not in the service catalogue.,3,3
+DQ05,invalid_case_type,case_type does not belong to the recorded service.,3,3
+DQ06,invalid_ward_code,ward_code is not in the verified ONS ward reference.,8,8
+DQ07,invalid_category_value,"priority, case_status, intervention_type or outcome is not an allowed value.",0,0
+DQ08,invalid_target_days,target_days is not a whole number greater than zero.,4,4
+DQ09,closure_before_receipt,closed_date is earlier than received_date.,8,8
+DQ10,status_closure_inconsistent,"case_status, closed_date and outcome contradict each other.",9,9
+DQ11,date_outside_extract,"received_date is outside the reporting period, or a date is after the snapshot.",4,4

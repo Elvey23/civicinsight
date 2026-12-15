@@ -1,0 +1,2 @@
+period_start,period_end,snapshot_date,received,resolved,opening_backlog,closing_backlog_calculated,outstanding_at_period_end,outstanding_at_snapshot,overdue_outstanding_at_snapshot,avg_resolution_days,median_resolution_days,within_target_numerator,within_target_denominator,within_target_rate
+2025-01-01,2025-12-31,2025-12-31,5000,4759,0,241,241,241,51,12.552637108636269,7.0,3677,4759,0.7726413111998319

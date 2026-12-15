@@ -1,0 +1,19 @@
+case_id,received_date,closed_date,service_category,case_type,ward_code,priority,case_status,intervention_type,outcome,target_days
+CI25-900001,2025-03-01,2025-03-05,Environmental Crime,Fly-tipping,E05011368,High,Closed,Fixed penalty notice,Enforcement action completed,3
+CI25-900001,2025-03-01,2025-03-05,Environmental Crime,Fly-tipping,E05011368,High,Closed,Fixed penalty notice,Enforcement action completed,3
+CI25-900002,2025-04-02,2025-04-09,Environmental Protection,Noise nuisance, e05011361 ,medium,Closed,Advice,Compliance achieved,10
+CI25-900003,2025-04-03,2025-04-06,Licensing and Out of Hours,Street trading compliance,E05011350,Low,Closed,Advice,Compliance achieved,30
+CI25-900003,2025-04-03,2025-04-06,Licensing and Out of Hours,Street trading compliance,E05011368,Low,Closed,Advice,Compliance achieved,30
+CI25-900004,2025-04-04,2025-04-08,Neighbourhood Compliance,Highway obstruction,,Medium,Closed,Advice,Compliance achieved,10
+CI25-900005,2025-05-10,2025-05-01,Trading Standards,Counterfeit goods,E05011361,Medium,Closed,Inspection,Compliance achieved,20
+CI25-900006,2025-02-10,2025-02-30,Trading Standards,Counterfeit goods,E05011361,Medium,Closed,Inspection,Compliance achieved,20
+CI25-900007,2025-06-01,2025-06-03,Environmental Crime,Littering,E99999999,Low,Closed,Advice,Compliance achieved,14
+CI25-900008,2025-06-02,2025-06-04,Parking Enforcement,Fly-tipping,E05011368,Low,Closed,Advice,Compliance achieved,14
+CI25-900009,2025-06-03,2025-06-05,Environmental Protection,Fly-tipping,E05011368,Low,Closed,Advice,Compliance achieved,28
+CI25-900010,2025-06-04,,Environmental Crime,Littering,E05011368,Low,Closed,Advice,Compliance achieved,14
+CI25-900011,2026-01-05,,Environmental Crime,Littering,E05011368,Low,Open,Awaiting assessment,Pending,14
+CI25-900012,2025-12-20,2026-01-03,Environmental Crime,Littering,E05011368,Low,Closed,Advice,Compliance achieved,14
+CI25-900013,2025-06-05,2025-06-07,Environmental Crime,Littering,E05011368,Low,Closed,Advice,Compliance achieved,0
+CI25-900014,2025-06-06,2025-06-08,Environmental Crime,Littering,E05011368,Urgent,Closed,Advice,Compliance achieved,14
+CI25-900015,2025-12-30,,Environmental Crime,Littering,E05011368,Low,Open,Awaiting assessment,Pending,14
+CI25-900016,2025-06-07,2025-06-09,Environmental Crime,Littering,,Urgent,Closed,Advice,Compliance achieved,14

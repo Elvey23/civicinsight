@@ -1,0 +1,10 @@
+check_order,check_name,expected,actual,status
+1,Raw rows = accepted + quarantined + duplicates removed,5082,5082,PASS
+2,Accepted rows match pipeline stage count,5000,5000,PASS
+3,Quarantined rows match pipeline stage count,67,67,PASS
+4,Every accepted case_id is unique,5000,5000,PASS
+5,Closing backlog: opening + received - resolved = cases open at period end,241,241,PASS
+6,Sum of ward received = total received,5000,5000,PASS
+7,Sum of service received = total received,5000,5000,PASS
+8,Cases with no matching ward (orphans) = 0,0,0,PASS
+9,Every raw row is accounted for exactly once,5082,5082,PASS

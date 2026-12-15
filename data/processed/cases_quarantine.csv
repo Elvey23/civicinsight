@@ -1,0 +1,68 @@
+source_row,case_id,received_date,closed_date,service_category,case_type,ward_code,priority,case_status,intervention_type,outcome,target_days,primary_rule_id,failed_rule_ids,primary_rule_name
+18,CI25-001845,2025-05-27,2025-06-02,Licensing and Out of Hours,Licence condition breach,E05011353,Low,Closed,Inspection,Compliance achieved,30,DQ02,DQ02,conflicting_duplicate_id
+112,CI25-001971,2025-06-04,2025-06-09,Environmental Crime,Fly-tipping,E05011357,Medium,Closed,No action required,No breach found,7,DQ02,DQ02,conflicting_duplicate_id
+215,CI25-005039,2025-12-30,,Neighbourhood Compliance,Highway obstruction,E05011357,Low,Open,Awaiting assessment,Pending,20,DQ02,DQ02,conflicting_duplicate_id
+216,CI25-003842,2025-10-06,2025-10-19,Housing Compliance and Enforcement,HMO licensing compliance,E05011370,High,Closed,,Compliance achieved,7,DQ01,DQ01,missing_mandatory_value
+576,CI25-000024,2025-01-02,2025-01-04,Environmental Crime,,E05011377,High,Closed,Fixed penalty notice,Enforcement action completed,3,DQ01,DQ01,missing_mandatory_value
+631,CI25-003108,2025-08-15,2025-08-20,Environmental Crime,Littering,UNKNOWN,Medium,Closed,Fixed penalty notice,Enforcement action completed,7,DQ06,DQ06,invalid_ward_code
+667,CI25-004786,2025-12-14,2025-12-27,Housing Compliance and Enforcement,Disrepair or hazard,E05011351,High,Closed,Inspection,No breach found,3.5,DQ08,DQ08,invalid_target_days
+719,CI25-001170,2025-04-02,2025-04-04,Housing Compliance and Enforcement,,E05011353,Medium,Closed,Formal notice,Compliance achieved,28,DQ01,DQ01,missing_mandatory_value
+791,CI25-002108,2025-06-12,2025-07-10,Licensing and Out of Hours,Licence condition breach,E0501136,Low,Closed,No action required,No breach found,30,DQ06,DQ06,invalid_ward_code
+828,CI25-004224,2025-11-03,2025-11-14,Environmental Protection,Noise nuisance,E05011361,Medium,Closed,Formal notice,Enforcement action completed,10,DQ02,DQ02,conflicting_duplicate_id
+871,CI25-003619,2025-09-19,2025-09-30,Environmental Protection,Pest control request,E05011364,Medium,Closed,Advice,,10,DQ01,DQ01,missing_mandatory_value
+920,CI25-003802,2025-10-03,2025-10-30,Environmental Protection,Pest control request,E05011353,Low,Closed,Advice,Pending,28,DQ10,DQ10,status_closure_inconsistent
+976,CI25-004204,2025-10-31,2025-11-03,"Food, Health and Safety",Workplace accident report,E05011355,Low,Closed,Inspection,Compliance achieved,28,DQ02,DQ02,conflicting_duplicate_id
+998,CI25-000262,2025-01-21,2025-02-14,Housing Compliance and Enforcement,Damp and mould,E0501136,Medium,Closed,Advice,Compliance achieved,28,DQ06,DQ06,invalid_ward_code
+1079,CI25-004122,2025-10-26,,Housing Compliance and Enforcement,HMO licensing compliance,E05011359,High,Closed,Inspection,Compliance achieved,7,DQ10,DQ10,status_closure_inconsistent
+1122,CI25-004947,2025-12-23,2025-12-24,Trading Standards,Age-restricted sales,E05011359,High,Closed,Warning letter,Pending,5,DQ10,DQ10,status_closure_inconsistent
+1128,CI25-001025,2025-03-22,2025-03-27,Housing Compliance and Enforcement,Disrepair or hazard,E05O11361,High,Closed,Inspection,Compliance achieved,7,DQ06,DQ06,invalid_ward_code
+1222,CI25-005039,2025-12-30,,Neighbourhood Compliance,Highway obstruction,E05011363,Medium,Open,Awaiting assessment,Pending,10,DQ02,DQ02,conflicting_duplicate_id
+1246,CI25-002068,10/06/2025,2025-06-12,Environmental Protection,Noise nuisance,E05011356,Medium,Closed,Warning letter,Compliance achieved,10,DQ03,DQ03,invalid_date
+1366,CI25-001605,2025-05-08,2025-05-13,Environmental Protection,Odour or smoke nuisance,E05011372,Medium,Closed,Formal notice,Pending,10,DQ10,DQ10,status_closure_inconsistent
+1388,CI25-002255,2026-01-16,,Housing Compliance and Enforcement,HMO licensing compliance,E05011380,High,Open,Awaiting assessment,Pending,7,DQ11,DQ11,date_outside_extract
+1436,CI25-001693,2025-05-14,2025-06-28,Housing Compliance and Enforcement,Age-restricted sales,E05011361,Medium,Closed,Inspection,Compliance achieved,28,DQ05,DQ05,invalid_case_type
+1677,CI25-004204,2025-10-31,2025-11-03,"Food, Health and Safety",Workplace accident report,E05011372,Medium,Closed,Inspection,Compliance achieved,10,DQ02,DQ02,conflicting_duplicate_id
+1798,CI25-000116,2025-01-09,2025-01-15,,HMO licensing compliance,E05011357,High,Closed,Inspection,Compliance achieved,7,DQ01,DQ01,missing_mandatory_value
+2230,CI25-003742,2025-09-29,2025-09-25,Trading Standards,Counterfeit goods,E05011375,Medium,Closed,Advice,Compliance achieved,20,DQ09,DQ09,closure_before_receipt
+2268,CI25-004834,2025-12-16,,Housing Compliance and Enforcement,HMO licensing compliance,E05011364,Medium,In progress,Inspection,Pending,-5,DQ08,DQ08,invalid_target_days
+2327,CI25-000857,2025-03-11,2025-03-07,"Food, Health and Safety",Food standards complaint,E05011358,Medium,Closed,No action required,No breach found,10,DQ09,DQ09,closure_before_receipt
+2328,CI25-000799,2025-03-07,2025-03-15,"Food, Health and Safety",Food standards complaint,E05011376,Medium,In progress,Inspection,Pending,10,DQ10,DQ10,status_closure_inconsistent
+2329,CI25-003861,2026-01-07,,Housing Compliance and Enforcement,Disrepair or hazard,E05011355,Medium,Open,Awaiting assessment,Pending,28,DQ11,DQ11,date_outside_extract
+2380,CI25-003166,2025-08-20,2025-09-20,Neighbourhood Compliance,Noise nuisance,E05011375,Low,Closed,Formal notice,Enforcement action completed,20,DQ05,DQ05,invalid_case_type
+2424,CI25-001994,2025-06-06,2025-06-11,Licensing and Out of Hours,Counterfeit goods,E05011371,Medium,Closed,No action required,No breach found,15,DQ05,DQ05,invalid_case_type
+2459,CI25-000268,2025-01-21,2025-05-09,Housing Compliance and Enforcement,HMO licensing compliance,UNKNOWN,Medium,Closed,No action required,No breach found,28,DQ06,DQ06,invalid_ward_code
+2570,CI25-003776,2025-10-01,2025-10-03,Environmental Crime,Fly-tipping,,Medium,Closed,No action required,No breach found,7,DQ01,DQ01,missing_mandatory_value
+2677,CI25-002523,2025-07-10,2025-07-15,Parking Enforcement,Pest control request,E05011360,Medium,Closed,Formal notice,Closed without resolution,10,DQ04,DQ04,invalid_service_category
+2748,CI25-003411,2025-09-04,2025-09-10,Neighbourhood Compliance,Domestic waste presentation,E05011378,Medium,,Fixed penalty notice,Enforcement action completed,10,DQ01,DQ01,missing_mandatory_value
+2770,CI25-000419,2026-01-17,,Licensing and Out of Hours,Street trading compliance,E05011380,High,Open,Awaiting assessment,Pending,5,DQ11,DQ11,date_outside_extract
+2840,CI25-004344,2025-11-11,2025-10-29,Housing Compliance and Enforcement,Disrepair or hazard,E05011361,High,Closed,Prosecution referral,Enforcement action completed,7,DQ09,DQ09,closure_before_receipt
+2988,CI25-004162,2025-10-29,2025-10-31,Environmental Protection,Odour or smoke nuisance,E05011361,High,In progress,Inspection,Pending,3,DQ10,DQ10,status_closure_inconsistent
+3126,CI25-001076,2025-03-26,2025-03-20,Environmental Protection,Pest control request,E05011350,High,Closed,No action required,No breach found,3,DQ09,DQ09,closure_before_receipt
+3202,CI25-002386,2025-07-01,,Environmental Protection,Noise nuisance,E05011361,Medium,Closed,Inspection,No breach found,10,DQ10,DQ10,status_closure_inconsistent
+3493,CI25-004101,,2025-11-19,Licensing and Out of Hours,Licensed premises complaint,E05011357,Low,Closed,No action required,No breach found,30,DQ01,DQ01,missing_mandatory_value
+3496,CI25-001971,2025-06-04,2025-06-09,Environmental Crime,Fly-tipping,E05011377,Low,Closed,No action required,No breach found,14,DQ02,DQ02,conflicting_duplicate_id
+3515,CI25-001833,2025-05-25,2025-06-07,Neighbourhood Compliance,Commercial waste compliance,E05011356,Medium,In progress,Advice,Pending,10,DQ10,DQ10,status_closure_inconsistent
+3574,CI25-002483,2025-07-08,2025-10-22,Environmental Crime,Littering,E05O11361,Low,Closed,Fixed penalty notice,Enforcement action completed,14,DQ06,DQ06,invalid_ward_code
+3593,CI25-004478,2025-11-20,2025-11-08,Environmental Protection,Odour or smoke nuisance,E05011358,Medium,Closed,Advice,Closed without resolution,10,DQ09,DQ09,closure_before_receipt
+3612,CI25-003327,2025-08-29,2025-09-01,Parking Enforcement,Food hygiene complaint,E05011372,Medium,Closed,Advice,Compliance achieved,10,DQ04,DQ04,invalid_service_category
+3673,CI25-004009,,2025-10-26,"Food, Health and Safety",Food hygiene complaint,E05011380,Medium,Closed,Advice,Compliance achieved,10,DQ01,DQ01,missing_mandatory_value
+3697,CI25-000684,2025-02-26,2025-03-08,Parking Enforcement,Damp and mould,E05011351,Medium,Closed,Advice,No breach found,28,DQ04,DQ04,invalid_service_category
+3762,CI25-001115,2025-03-29,2025-13-31,Environmental Crime,Littering,E05011357,High,Closed,Fixed penalty notice,Enforcement action completed,3,DQ03,DQ03,invalid_date
+3767,CI25-000781,2025-02-30,2025-03-22,Environmental Protection,Pest control request,E05011376,Medium,Closed,Advice,No breach found,10,DQ03,DQ03,invalid_date
+3849,CI25-001145,31/03/2025,2025-04-02,Neighbourhood Compliance,Commercial waste compliance,E05011372,Medium,Closed,Advice,Compliance achieved,10,DQ03,DQ03,invalid_date
+3901,CI25-005021,2026-01-09,,Licensing and Out of Hours,Licence condition breach,E05011352,High,Open,Awaiting assessment,Pending,5,DQ11,DQ11,date_outside_extract
+3967,CI25-000741,2025-03-03,2025-02-26,"Food, Health and Safety",Workplace accident report,E05011350,Low,Closed,Advice,Compliance achieved,28,DQ09,DQ09,closure_before_receipt
+3998,CI25-001647,2025-05-10,2025-05-05,Environmental Crime,Fly-tipping,E05011366,Medium,Closed,Fixed penalty notice,Enforcement action completed,7,DQ09,DQ09,closure_before_receipt
+4004,CI25-000649,2025-02-23,2025-02-26,Licensing and Out of Hours,Street trading compliance,E05011377,Low,Closed,No action required,No breach found,ten,DQ08,DQ08,invalid_target_days
+4063,CI25-002314,2025-06-26,2025-13-11,Environmental Crime,Littering,E05011360,Low,Closed,Prosecution referral,Enforcement action completed,14,DQ03,DQ03,invalid_date
+4131,CI25-001845,2025-05-27,2025-06-02,Licensing and Out of Hours,Licence condition breach,E05011357,Medium,Closed,Inspection,Compliance achieved,15,DQ02,DQ02,conflicting_duplicate_id
+4149,CI25-001398,2025-04-21,2025-04-22,Licensing and Out of Hours,Street trading compliance,E05011377,High,Closed,Warning letter,Compliance achieved,0,DQ08,DQ08,invalid_target_days
+4330,CI25-004193,2025-10-31,2025-10-12,Environmental Protection,Odour or smoke nuisance,E05011372,High,Closed,No action required,No breach found,3,DQ09,DQ09,closure_before_receipt
+4334,CI25-004035,2025-10-20,2025-10-26,,Odour or smoke nuisance,E05011353,Medium,Closed,Advice,Compliance achieved,10,DQ01,DQ01,missing_mandatory_value
+4338,CI25-004224,2025-11-03,2025-11-14,Environmental Protection,Noise nuisance,E05011370,Low,Closed,Formal notice,Enforcement action completed,28,DQ02,DQ02,conflicting_duplicate_id
+4572,CI25-000807,2025-03-07,,Environmental Protection,Noise nuisance,E05011356,Medium,Closed,Advice,Compliance achieved,10,DQ10,DQ10,status_closure_inconsistent
+4826,CI25-000500,2025-02-09,2025-02-12,Environmental Protection,Odour or smoke nuisance,E05011359,,Closed,Advice,Compliance achieved,10,DQ01,DQ01,missing_mandatory_value
+4858,CI25-003561,2025-09-15,2025-10-12,Licensing and Out of Hours,Licensed premises complaint,WARD-99,Low,Closed,No action required,No breach found,30,DQ06,DQ06,invalid_ward_code
+4956,CI25-001109,2025-03-28,2025-03-28,Environmental Protection,Pest control request,WARD-99,High,Closed,Advice,Closed without resolution,3,DQ06,DQ06,invalid_ward_code
+5016,CI25-004541,2025-02-30,2025-11-30,Environmental Protection,Noise nuisance,E05011364,Medium,Closed,No action required,No breach found,10,DQ03,DQ03,invalid_date
+5049,CI25-002593,2025-07-14,2025-08-01,Environmental Protection,Noise nuisance,E05011362,Medium,Closed,No action required,No breach found,,DQ01,DQ01,missing_mandatory_value

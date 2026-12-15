@@ -1,0 +1,52 @@
+service_category,case_id,priority,received_date,target_days,elapsed_days,days_over_target,rank_within_service
+Housing Compliance and Enforcement,CI25-000139,Low,2025-01-10,56,355,299,1
+Trading Standards,CI25-002480,Low,2025-07-08,40,176,136,1
+Licensing and Out of Hours,CI25-002661,Low,2025-07-18,30,166,136,1
+Environmental Protection,CI25-002974,Low,2025-08-07,28,146,118,1
+Environmental Protection,CI25-002980,Low,2025-08-08,28,145,117,2
+Housing Compliance and Enforcement,CI25-003128,Medium,2025-08-18,28,135,107,2
+Housing Compliance and Enforcement,CI25-003591,Medium,2025-09-17,28,105,77,3
+"Food, Health and Safety",CI25-003653,Low,2025-09-22,28,100,72,1
+Environmental Crime,CI25-003924,Low,2025-10-14,14,78,64,1
+"Food, Health and Safety",CI25-004093,Medium,2025-10-23,10,69,59,2
+"Food, Health and Safety",CI25-003918,Low,2025-10-13,28,79,51,3
+Trading Standards,CI25-004047,Medium,2025-10-21,20,71,51,2
+Housing Compliance and Enforcement,CI25-003652,Low,2025-09-22,56,100,44,4
+Housing Compliance and Enforcement,CI25-004069,Medium,2025-10-22,28,70,42,5
+Environmental Crime,CI25-004422,Medium,2025-11-16,7,45,38,2
+Housing Compliance and Enforcement,CI25-003750,Low,2025-09-30,56,92,36,6
+Trading Standards,CI25-004258,Medium,2025-11-05,20,56,36,3
+Housing Compliance and Enforcement,CI25-003811,Low,2025-10-03,56,89,33,7
+Housing Compliance and Enforcement,CI25-003817,Low,2025-10-04,56,88,32,8
+Housing Compliance and Enforcement,CI25-003850,Low,2025-10-08,56,84,28,9
+Housing Compliance and Enforcement,CI25-004303,Medium,2025-11-07,28,54,26,10
+Trading Standards,CI25-004128,Low,2025-10-27,40,65,25,4
+Trading Standards,CI25-004431,Medium,2025-11-17,20,44,24,5
+Environmental Protection,CI25-004342,Low,2025-11-10,28,51,23,3
+Housing Compliance and Enforcement,CI25-003928,Low,2025-10-14,56,78,22,11
+Housing Compliance and Enforcement,CI25-004347,Medium,2025-11-11,28,50,22,12
+Environmental Protection,CI25-004380,Low,2025-11-12,28,49,21,4
+Housing Compliance and Enforcement,CI25-004406,Medium,2025-11-14,28,47,19,13
+Housing Compliance and Enforcement,CI25-004695,High,2025-12-07,7,24,17,14
+Neighbourhood Compliance,CI25-004540,Low,2025-11-26,20,35,15,1
+Environmental Protection,CI25-004712,Medium,2025-12-08,10,23,13,5
+Licensing and Out of Hours,CI25-004466,Low,2025-11-19,30,42,12,2
+Environmental Protection,CI25-004723,Medium,2025-12-09,10,22,12,6
+Trading Standards,CI25-004350,Low,2025-11-11,40,50,10,6
+Housing Compliance and Enforcement,CI25-004531,Medium,2025-11-25,28,36,8,15
+Licensing and Out of Hours,CI25-004726,Medium,2025-12-09,15,22,7,3
+Housing Compliance and Enforcement,CI25-004553,Medium,2025-11-27,28,34,6,16
+"Food, Health and Safety",CI25-004561,Low,2025-11-27,28,34,6,4
+Environmental Protection,CI25-004564,Low,2025-11-27,28,34,6,7
+Housing Compliance and Enforcement,CI25-004579,Medium,2025-11-29,28,32,4,17
+Environmental Crime,CI25-004784,Low,2025-12-13,14,18,4,3
+Housing Compliance and Enforcement,CI25-004584,Medium,2025-11-30,28,31,3,18
+Neighbourhood Compliance,CI25-004711,Low,2025-12-08,20,23,3,2
+Licensing and Out of Hours,CI25-004783,Medium,2025-12-13,15,18,3,4
+Housing Compliance and Enforcement,CI25-004906,High,2025-12-22,7,9,2,19
+Housing Compliance and Enforcement,CI25-004913,High,2025-12-22,7,9,2,20
+Neighbourhood Compliance,CI25-004732,Low,2025-12-10,20,21,1,3
+Housing Compliance and Enforcement,CI25-004932,High,2025-12-23,7,8,1,21
+Environmental Crime,CI25-004935,Medium,2025-12-23,7,8,1,4
+Housing Compliance and Enforcement,CI25-004938,High,2025-12-23,7,8,1,22
+Environmental Crime,CI25-004946,Medium,2025-12-23,7,8,1,5

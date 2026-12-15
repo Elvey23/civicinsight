@@ -1,0 +1,10 @@
+# Tested with Python 3.14.4 on macOS 26.5.1 (Apple Silicon), December 2026.
+# Direct dependencies (pinned). Everything else is the Python standard library,
+# including sqlite3, csv, json and random.
+pandas==3.1.2
+openpyxl==3.1.5
+pytest==9.2.0
+
+# Installed automatically with the above (recorded for reproducibility):
+# numpy==2.5.5  python-dateutil==4.0.0  tzdata==2026.6  et_xmlfile==2.0.0
+# iniconfig==2.3.1  packaging==26.4  pluggy==1.7.0  Pygments==2.21.0

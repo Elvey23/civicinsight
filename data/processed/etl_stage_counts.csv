@@ -1,0 +1,7 @@
+stage_order,stage,records,description
+1,raw_rows,5082,Rows in the raw extract as received
+2,rows_with_corrections,25,Rows with at least one whitespace/letter-case correction (kept if otherwise valid)
+3,exact_duplicates_removed,15,Rows identical in every field to an earlier row
+4,rows_validated,5067,Rows checked against the validation rules
+5,quarantined,67,"Rows failing at least one rule, held for investigation"
+6,accepted,5000,"Valid, unique cases loaded to fact_cases"

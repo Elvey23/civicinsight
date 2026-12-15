@@ -1,0 +1,108 @@
+source_row,case_id,defect_type,expected_treatment,detail
+18,CI25-001845,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+84,CI25-000084,format_variant,correct,upper-case priority
+112,CI25-001971,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+131,CI25-000131,format_variant,correct,whitespace around ward_code
+134,CI25-000134,format_variant,correct,upper-case priority
+215,CI25-005039,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+216,CI25-003842,missing_mandatory,quarantine,blank intervention_type
+370,CI25-000370,format_variant,correct,lower-case ward_code
+576,CI25-000024,missing_mandatory,quarantine,blank case_type
+615,CI25-000616,format_variant,correct,lower-case ward_code
+631,CI25-003108,invalid_ward,quarantine,ward_code 'UNKNOWN' not in reference
+667,CI25-004786,invalid_target_days,quarantine,target_days '3.5'
+702,CI25-002018,exact_duplicate,remove_duplicate,identical copy of an existing record
+707,CI25-000707,format_variant,correct,upper-case priority
+719,CI25-001170,missing_mandatory,quarantine,blank case_type
+791,CI25-002108,invalid_ward,quarantine,ward_code 'E0501136' not in reference
+828,CI25-004224,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+871,CI25-003619,missing_mandatory,quarantine,blank outcome
+920,CI25-003802,inconsistent_status,quarantine,Closed but outcome is Pending
+951,CI25-000951,format_variant,correct,lower-case service_category with trailing space
+976,CI25-004204,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+998,CI25-000262,invalid_ward,quarantine,ward_code 'E0501136' not in reference
+1079,CI25-004122,inconsistent_status,quarantine,Closed but no closed_date
+1095,CI25-001094,format_variant,correct,whitespace around ward_code
+1122,CI25-004947,inconsistent_status,quarantine,Closed but outcome is Pending
+1128,CI25-001025,invalid_ward,quarantine,ward_code 'E05O11361' not in reference
+1137,CI25-001136,format_variant,correct,lower-case service_category with trailing space
+1170,CI25-004765,exact_duplicate,remove_duplicate,identical copy of an existing record
+1222,CI25-005039,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+1246,CI25-002068,invalid_date,quarantine,non-ISO date format
+1366,CI25-001605,inconsistent_status,quarantine,Closed but outcome is Pending
+1388,CI25-002255,date_outside_period,quarantine,received after the extract snapshot
+1430,CI25-001427,format_variant,correct,lower-case ward_code
+1436,CI25-001693,invalid_case_type,quarantine,case_type 'Age-restricted sales' belongs to Trading Standards
+1490,CI25-000885,exact_duplicate,remove_duplicate,identical copy of an existing record
+1640,CI25-001636,format_variant,correct,lower-case case_status
+1677,CI25-004204,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+1798,CI25-000116,missing_mandatory,quarantine,blank service_category
+2202,CI25-003558,exact_duplicate,remove_duplicate,identical copy of an existing record
+2227,CI25-001837,exact_duplicate,remove_duplicate,identical copy of an existing record
+2230,CI25-003742,closure_before_receipt,quarantine,closed_date earlier than received_date
+2268,CI25-004834,invalid_target_days,quarantine,target_days '-5'
+2327,CI25-000857,closure_before_receipt,quarantine,closed_date earlier than received_date
+2328,CI25-000799,inconsistent_status,quarantine,In progress but has a closed_date
+2329,CI25-003861,date_outside_period,quarantine,received after the extract snapshot
+2380,CI25-003166,invalid_case_type,quarantine,case_type 'Noise nuisance' belongs to Environmental Protection
+2401,CI25-002398,format_variant,correct,lower-case ward_code
+2424,CI25-001994,invalid_case_type,quarantine,case_type 'Counterfeit goods' belongs to Trading Standards
+2459,CI25-000268,invalid_ward,quarantine,ward_code 'UNKNOWN' not in reference
+2522,CI25-002518,format_variant,correct,whitespace around ward_code
+2525,CI25-002521,format_variant,correct,lower-case ward_code
+2568,CI25-003318,exact_duplicate,remove_duplicate,identical copy of an existing record
+2570,CI25-003776,missing_mandatory,quarantine,blank ward_code
+2606,CI25-002602,format_variant,correct,lower-case service_category with trailing space
+2677,CI25-002523,invalid_service_category,quarantine,service not in catalogue
+2748,CI25-003411,missing_mandatory,quarantine,blank case_status
+2770,CI25-000419,date_outside_period,quarantine,received after the extract snapshot
+2772,CI25-002528,exact_duplicate,remove_duplicate,identical copy of an existing record
+2840,CI25-004344,closure_before_receipt,quarantine,closed_date earlier than received_date
+2988,CI25-004162,inconsistent_status,quarantine,In progress but has a closed_date
+2992,CI25-002722,exact_duplicate,remove_duplicate,identical copy of an existing record
+3017,CI25-000721,exact_duplicate,remove_duplicate,identical copy of an existing record
+3126,CI25-001076,closure_before_receipt,quarantine,closed_date earlier than received_date
+3202,CI25-002386,inconsistent_status,quarantine,Closed but no closed_date
+3247,CI25-004648,exact_duplicate,remove_duplicate,identical copy of an existing record
+3267,CI25-003254,format_variant,correct,upper-case priority
+3294,CI25-003281,format_variant,correct,whitespace around ward_code
+3312,CI25-004980,exact_duplicate,remove_duplicate,identical copy of an existing record
+3404,CI25-000554,exact_duplicate,remove_duplicate,identical copy of an existing record
+3493,CI25-004101,missing_mandatory,quarantine,blank received_date
+3496,CI25-001971,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+3515,CI25-001833,inconsistent_status,quarantine,In progress but has a closed_date
+3547,CI25-003531,format_variant,correct,lower-case case_status
+3572,CI25-003556,format_variant,correct,upper-case priority
+3573,CI25-003557,format_variant,correct,lower-case service_category with trailing space
+3574,CI25-002483,invalid_ward,quarantine,ward_code 'E05O11361' not in reference
+3593,CI25-004478,closure_before_receipt,quarantine,closed_date earlier than received_date
+3612,CI25-003327,invalid_service_category,quarantine,service not in catalogue
+3673,CI25-004009,missing_mandatory,quarantine,blank received_date
+3697,CI25-000684,invalid_service_category,quarantine,service not in catalogue
+3712,CI25-003693,format_variant,correct,whitespace around ward_code
+3762,CI25-001115,invalid_date,quarantine,month 13 in closed_date
+3767,CI25-000781,invalid_date,quarantine,impossible calendar date
+3836,CI25-002807,exact_duplicate,remove_duplicate,identical copy of an existing record
+3849,CI25-001145,invalid_date,quarantine,non-ISO date format
+3878,CI25-003859,format_variant,correct,lower-case case_status
+3901,CI25-005021,date_outside_period,quarantine,received after the extract snapshot
+3967,CI25-000741,closure_before_receipt,quarantine,closed_date earlier than received_date
+3998,CI25-001647,closure_before_receipt,quarantine,closed_date earlier than received_date
+4004,CI25-000649,invalid_target_days,quarantine,target_days 'ten'
+4063,CI25-002314,invalid_date,quarantine,month 13 in closed_date
+4131,CI25-001845,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+4149,CI25-001398,invalid_target_days,quarantine,target_days '0'
+4289,CI25-004272,format_variant,correct,lower-case service_category with trailing space
+4330,CI25-004193,closure_before_receipt,quarantine,closed_date earlier than received_date
+4334,CI25-004035,missing_mandatory,quarantine,blank service_category
+4338,CI25-004224,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
+4572,CI25-000807,inconsistent_status,quarantine,Closed but no closed_date
+4656,CI25-004689,exact_duplicate,remove_duplicate,identical copy of an existing record
+4826,CI25-000500,missing_mandatory,quarantine,blank priority
+4858,CI25-003561,invalid_ward,quarantine,ward_code 'WARD-99' not in reference
+4956,CI25-001109,invalid_ward,quarantine,ward_code 'WARD-99' not in reference
+4971,CI25-002659,exact_duplicate,remove_duplicate,identical copy of an existing record
+4999,CI25-004979,format_variant,correct,lower-case case_status
+5016,CI25-004541,invalid_date,quarantine,impossible calendar date
+5049,CI25-002593,missing_mandatory,quarantine,blank target_days
+5060,CI25-005040,format_variant,correct,lower-case case_status

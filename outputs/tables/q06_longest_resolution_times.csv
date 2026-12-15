@@ -1,0 +1,11 @@
+service_category,case_type,resolved,avg_resolution_days,max_resolution_days
+Housing Compliance and Enforcement,Disrepair or hazard,282,24.2,207
+Housing Compliance and Enforcement,Damp and mould,267,23.8,224
+Trading Standards,Counterfeit goods,113,20.7,151
+Trading Standards,Age-restricted sales,112,20.0,97
+Housing Compliance and Enforcement,HMO licensing compliance,277,19.9,159
+Trading Standards,Unfair trading complaint,116,19.4,142
+Licensing and Out of Hours,Licensed premises complaint,185,13.2,104
+Licensing and Out of Hours,Licence condition breach,144,12.5,107
+Environmental Protection,Pest control request,304,12.4,172
+Environmental Protection,Odour or smoke nuisance,334,10.7,110

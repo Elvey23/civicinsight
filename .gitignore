@@ -1,0 +1,25 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rebuilt by the pipeline on every run (binary, so not useful in version control)
+data/processed/civicinsight.sqlite
+
+# Personal material: never commit (CV, private notes)
+private/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Excel / QGIS lock and temporary files
+~$*
+*.qgs~
+*.qgz~
+
+# Job-application reference notes: kept locally for context, not committed
+# (they contain a third party's contact details). See DECISION_LOG D24.
+docs/reference/

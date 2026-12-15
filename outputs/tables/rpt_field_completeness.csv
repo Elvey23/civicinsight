@@ -1,0 +1,12 @@
+field,populated,total_rows,completeness_pct
+case_id,5082,5082,100.0
+received_date,5080,5082,99.96
+service_category,5080,5082,99.96
+case_type,5080,5082,99.96
+ward_code,5081,5082,99.98
+priority,5081,5082,99.98
+case_status,5081,5082,99.98
+intervention_type,5081,5082,99.98
+outcome,5081,5082,99.98
+target_days,5081,5082,99.98
+ALL MANDATORY FIELDS,50808,50820,99.98
