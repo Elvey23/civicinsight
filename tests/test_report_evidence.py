@@ -114,3 +114,13 @@ def test_evidence_build_is_deterministic(pipeline_run, settings):
     before = path.read_bytes()
     build_evidence(paths, settings)
     assert path.read_bytes() == before
+
+
+def test_intervention_section_describes_the_simulation_accurately(evidence, settings):
+    # Codex CX-09: interventions ARE drawn at random (from configured probabilities), so the
+    # text must not say otherwise, and it must keep the warning against causal reading.
+    e7 = _section(evidence, "E7.")
+    assert "not randomly assigned" not in e7
+    assert "probabilities" in e7 and "association only" in e7
+    assert all("interventions" in service for service in settings["services"])
+    assert settings["simulation"]["outcome_weights_by_intervention"]

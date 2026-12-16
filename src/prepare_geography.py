@@ -24,7 +24,7 @@ def load_official_wards(settings: dict) -> list[dict]:
     with open(PROJECT_ROOT / geo["source_attributes"], encoding="utf-8") as handle:
         attributes = [f["attributes"] for f in json.load(handle)["features"]]
     with open(PROJECT_ROOT / geo["source_boundaries"], encoding="utf-8") as handle:
-        boundary_codes = {f["properties"]["WD25CD"] for f in json.load(handle)["features"]}
+        boundary_codes = [f["properties"]["WD25CD"] for f in json.load(handle)["features"]]
 
     codes = [a["WD25CD"] for a in attributes]
     problems = []
@@ -34,7 +34,13 @@ def load_official_wards(settings: dict) -> list[dict]:
         problems.append("duplicate ward codes in source")
     if any(a["LAD25CD"] != geo["lad_code"] for a in attributes):
         problems.append("source contains wards outside the target local authority")
-    if set(codes) != boundary_codes:
+    # Check the boundary features before reducing them to a set, so a duplicated polygon
+    # can't hide (Codex CX-10).
+    if len(boundary_codes) != geo["expected_ward_count"]:
+        problems.append(f"expected {geo['expected_ward_count']} boundary features, found {len(boundary_codes)}")
+    if len(set(boundary_codes)) != len(boundary_codes):
+        problems.append("duplicate ward codes in boundary file")
+    if set(codes) != set(boundary_codes):
         problems.append("attribute file and boundary file ward codes differ")
     if problems:
         raise ValueError("Geography source failed verification: " + "; ".join(problems))

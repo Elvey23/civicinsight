@@ -159,3 +159,21 @@ def test_dates_are_real_calendar_dates(pipeline_run):
     valid = _valid_rows(pipeline_run["paths"])
     for value in pd.concat([valid["received_date"], valid.loc[valid["closed_date"] != "", "closed_date"]]):
         date.fromisoformat(value)
+
+
+def test_duplicated_boundary_feature_is_rejected(settings, tmp_path):
+    # Codex CX-10: an isolated copy of the official boundaries with one polygon repeated.
+    import copy
+    import json
+
+    from src.config import PROJECT_ROOT
+    from src.prepare_geography import load_official_wards
+    geo = settings["geography"]
+    boundaries = json.loads((PROJECT_ROOT / geo["source_boundaries"]).read_text(encoding="utf-8"))
+    boundaries["features"].append(copy.deepcopy(boundaries["features"][0]))
+    path = tmp_path / "duplicated.geojson"
+    path.write_text(json.dumps(boundaries), encoding="utf-8")
+    broken = {**settings, "geography": {**geo, "source_boundaries": str(path)}}
+    with pytest.raises(ValueError, match="duplicate ward codes in boundary file"):
+        load_official_wards(broken)
+    assert len(load_official_wards(settings)) == geo["expected_ward_count"]   # control

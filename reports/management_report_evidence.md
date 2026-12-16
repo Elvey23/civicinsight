@@ -107,8 +107,10 @@ Lowest five by cases received:
 
 ## E7. Outcomes by intervention (association only)
 
-Source: `q09_outcomes_by_intervention.csv`. Interventions were not randomly assigned, so these
-percentages show association, not the effect of an intervention.
+Source: `q09_outcomes_by_intervention.csv`. In the simulation, each case's intervention is drawn
+from service-specific probabilities, and its outcome is then drawn from intervention-specific
+probabilities (`config/settings.json`). These percentages therefore reflect the configured
+probabilities. They show association only, and cannot show whether any intervention works.
 
 | Intervention | Outcome | Cases | % of intervention | Caution |
 | --- | --- | --- | --- | --- |
