@@ -1,7 +1,7 @@
 # Project status
 
-**Last updated:** 15 December 2026 (second session: independent re-verification of Phases 0–2)
-**Current phase:** Phase 2 complete (AI implementation). Candidate exercises for Phases 1–2 not yet started. Phase 3 (Excel) is next.
+**Last updated:** 16 December 2026 (Phase 3 Excel built; Power BI deferred; QGIS and Power BI guides written)
+**Current phase:** Phase 3 AI implementation complete; your Excel exercises are next. Phase 4 (Power BI) is **deferred** until a Windows PC is available. Phase 5 (QGIS) is ready for you to start.
 **Target completion:** before 27 December 2026. **Application deadline:** 3 January 2027, 23:59.
 
 ## Phase summary
@@ -11,9 +11,9 @@
 | 0. Discovery & architecture | **COMPLETE** | Environment verified (below). Directory isolated. Scope and assumptions recorded in DECISION_LOG. |
 | 1. Data engineering foundation | **COMPLETE (AI implementation)** · candidate tasks **PENDING** | Generator, cleaning, validation, quarantine, pipeline and tests are all working. Candidate exercises P1-1 to P1-4 not started. |
 | 2. SQLite / SQL | **COMPLETE (AI implementation)** · candidate tasks **PENDING** | Schema, 13 analytical + 7 reporting queries, KPI reconciliation, 5 candidate exercises with a checker. Exercises P2-1 to P2-4 not started. |
-| 3. Excel | PENDING | Inputs exist (`data/processed/model/*.csv`, `outputs/tables/*.csv`). Excel for Mac 16.114.1 is available. Workbook and build guide are next. |
-| 4. Power BI | **BLOCKED** (environment) | Power BI Desktop is Windows-only and not available on this Mac. See Blockers. Model, DAX and build guide can still be prepared. |
-| 5. GIS | PARTIAL: data ready, QGIS installed, map work **PENDING** | Official ONS boundaries verified and join keys tested. QGIS 3.44.16 LTR installed 15 Dec 2026 (B2 resolved). The QGIS build guide and your import, join and map work are still to do. |
+| 3. Excel | **COMPLETE (AI implementation)** · candidate tasks **PENDING** | `excel/civicinsight_workbook.xlsx` (built by `src/build_workbook.py` on every run): Cases table, lookups, named parameters, live COUNTIFS/SUMIFS/AVERAGEIFS/SUMPRODUCT KPIs by service, month and ward, 3 native charts, conditional formatting, data quality and a Reconciliation sheet. Recalculated in Excel for Mac 16 Dec 2026: 15/15 MATCH (D29). No PivotTables: those are your exercises P3-1 to P3-6 in `excel/BUILD_GUIDE.md`. |
+| 4. Power BI | **DEFERRED** (B1) | You have no Windows PC at present and chose to come back to it later (16 Dec 2026, D28). `powerbi/MODEL_SPECIFICATION.md`, `DAX_MEASURES.md` and `BUILD_GUIDE.md` are ready but **not executed**. No PBIX or screenshots exist. |
+| 5. GIS | PARTIAL: data ready, guide written, map work **PENDING** | Official ONS boundaries verified and join keys tested. QGIS 3.44.16 LTR installed (B2 resolved). `gis/BUILD_GUIDE.md` written (P5-1 to P5-5). Your import, join, reconciliation and map are still to do. |
 | 6. Reporting / portfolio | PENDING | Data quality report is generated automatically. Management insight report needs candidate interpretation. |
 | 7. Independent review | PENDING | Codex handover after the core build. |
 
@@ -55,13 +55,16 @@ These figures are **synthetic** and describe the simulation only.
 ## Tests
 
 Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
-Result: **79 passed, 0 failed, 0 warnings** (about 3.3 s). Re-run on 15 Dec 2026 (second session) with the same result.
+Result: **89 passed, 0 failed, 0 warnings** (about 6 s), 16 Dec 2026. Two consecutive pipeline runs produced a byte-identical workbook.
+(15 Dec 2026, before Phase 3: 79 passed.)
 
 **Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
 new venv, `pip install -r requirements.txt`, `python -m src.run_pipeline`. Result: 79 passed, 0 failed, and
 `git status` showed no changes, so the regenerated outputs are byte-identical to the committed
 ones. A repeat run in the working copy was also byte-identical. Windows has not been tested.
-Files: `test_generation.py` (16), `test_validation.py` (26), `test_metrics.py` (15), `test_pipeline.py` (22).
+Files: `test_generation.py` (16), `test_validation.py` (26), `test_metrics.py` (15), `test_pipeline.py` (22), `test_workbook.py` (10).
+The workbook tests check structure, inputs and determinism. They cannot calculate formulas; that was checked once in Excel itself (D29).
+One workbook test failed during development (`test_workbook_build_is_deterministic`): openpyxl stamps the save time into the file. The code was fixed to pin that date; the test was not changed.
 One test failed during development (`test_model_exports_match_database`). The test was wrong:
 pandas' default CSV reading turned blanks into floats. The test was corrected to inspect the
 raw text, and the code was not changed. Coverage percentage has not been measured.
@@ -70,7 +73,7 @@ raw text, and the code was not changed. Coverage percentage has not been measure
 
 | # | Blocker | Impact | Options (your decision, no cost incurred) |
 | --- | --- | --- | --- |
-| B1 | **Power BI Desktop has no macOS version.** | A genuine Power BI report cannot be built on this Mac. | (a) A Windows PC you already have access to (home, family, library). (b) Power BI Service (web) through an account you already hold. Report editing in the browser is limited. (c) A free Windows trial VM would need your approval. On Apple Silicon this means Windows 11 ARM under UTM or Parallels, and the Power BI Desktop ARM build or emulation must be checked first. |
+| B1 | **Power BI Desktop has no macOS version, and no Windows PC is available yet.** Deferred at your request on 16 Dec 2026. | A genuine Power BI report cannot be built until then. Acceptance criterion 12 stays BLOCKED. | (a) A Windows PC you already have access to (home, family, library). (b) Power BI Service (web) through an account you already hold. Report editing in the browser is limited. (c) A free Windows trial VM would need your approval. On Apple Silicon this means Windows 11 ARM under UTM or Parallels, and the Power BI Desktop ARM build or emulation must be checked first. |
 | B2 | ~~QGIS not installed.~~ **Resolved 15 Dec 2026.** | None. QGIS 3.44.16 LTR is installed (see Environment and D27). | — |
 
 ## Candidate participation so far
@@ -82,6 +85,7 @@ None yet. All work so far is AI implementation and is labelled as such. Your exe
 ## Next actions
 
 1. **Elvis (about 45 min):** Session 1 in `docs/USER_EXERCISES.md` (P1-1 run the pipeline, P1-2 trace a record).
-2. **Elvis (decision):** tell Claude which Power BI option (B1) is available to you. (B2 QGIS is resolved.)
-3. **Codex:** independent review of the core Python/SQL pipeline (Phases 0–2 are ready for it).
-4. **Claude (next session):** Phase 3. Generate the Excel workbook inputs and formatted workbook, and write `excel/BUILD_GUIDE.md` (pivot tables, XLOOKUP, COUNTIFS/SUMIFS, conditional formatting, reconciliation). Prepare the Power BI model specification, DAX measures and build guide in parallel, so they're ready when B1 is resolved.
+2. **Elvis:** Excel Sessions 5–6 (`excel/BUILD_GUIDE.md`, about 2 h in total), then QGIS Sessions 7–8 (`gis/BUILD_GUIDE.md`, about 2¼ h). Both can be done in any order after Session 1.
+3. **Elvis (when possible):** tell Claude when you can use a Windows PC, to restart Phase 4.
+4. **Codex:** independent review of the core Python/SQL pipeline and the workbook builder.
+5. **Claude (next):** Phase 6 groundwork: interview preparation notes and the management report skeleton, with every interpretation left for you to write.

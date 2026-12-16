@@ -86,4 +86,5 @@ council service.
 | Raw rows = accepted + quarantined + duplicates removed; every raw row accounted for once | `q12_source_reconciliation` |
 | Opening + received − resolved = case-level outstanding | `q12` check 5, `q03` every month |
 | Service, ward and month totals = overall total | `q12` checks 6–7, `tests/test_pipeline.py` |
-| Excel, Power BI and QGIS totals | **Pending.** Phases 3–5 will reconcile against `rpt_kpi_summary.csv`. |
+| Excel formulas vs SQL (15 checks, headline KPIs and service, month and ward totals) | `excel/civicinsight_workbook.xlsx`, Reconciliation sheet. All MATCH when recalculated in Excel for Mac (16 Dec 2026, D29). |
+| Power BI and QGIS totals | **Pending.** Power BI is deferred (B1). The QGIS join total is checked by hand in Phase 5. |

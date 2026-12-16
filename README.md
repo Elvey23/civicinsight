@@ -7,7 +7,9 @@
 > Ward codes and boundaries are real public ONS data, used only as a geographic framework.
 
 **Status:** core data pipeline, SQLite database and SQL analysis are complete and tested.
-Excel, Power BI and QGIS deliverables are in progress (see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)).
+A formula-driven Excel workbook is generated and reconciles to the SQL results. The hands-on Excel
+exercises and the QGIS map are in progress, and Power BI is deferred until a Windows PC is available
+(see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)).
 
 ## The problem
 
@@ -37,12 +39,14 @@ ONS ward boundaries ──┤
   export_data.py     SQL analysis → CSV for Excel / Power BI / QGIS
                      Python-vs-SQL KPI reconciliation (160 checks) · data quality report
                       ▼
-  pytest             79 automated tests
+  build_workbook.py → excel/civicinsight_workbook.xlsx (live formulas, charts, reconciliation sheet)
+                      ▼
+  pytest             89 automated tests
 ```
 
 ## Tech stack
 
-Python 3.14 · pandas · SQLite (standard `sqlite3`) · pytest · openpyxl · Excel · Power BI *(pending)* · QGIS *(pending)* · Git
+Python 3.14 · pandas · SQLite (standard `sqlite3`) · pytest · openpyxl · Excel · Power BI *(deferred: needs Windows)* · QGIS *(pending)* · Git
 
 ## Data model
 
@@ -58,7 +62,7 @@ git clone <this repository> civicinsight && cd civicinsight
 python3 -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m src.run_pipeline             # generate → clean → validate → database → queries → exports → tests
+python -m src.run_pipeline             # generate → clean → validate → database → queries → exports → workbook → tests
 ```
 
 Pipeline only: `python -m src.run_pipeline --skip-tests`. Tests only: `python -m pytest -q`.

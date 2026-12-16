@@ -15,7 +15,8 @@ self-assessment.
 | SQL analysis | JOINs, HAVING, CASE, CTEs, window functions, NULL handling | `sql/analysis_queries.sql` | | | E1–E5 |
 | KPI definition & reconciliation | Received vs resolved dates, snapshot logic, unavailable vs zero, right-censoring | `docs/KPI_DEFINITIONS.md`, `src/metrics.py` | | | P2-3, P2-4 |
 | Testing | Independent fixtures vs comparing two implementations | `tests/` | | | P1-4 |
-| Excel / Power BI / QGIS | — | — | | | Phases 3–5 |
+| Excel reporting | Structured references, named parameters, COUNTIFS/SUMIFS/AVERAGEIFS, SUMPRODUCT, formula vs fixed value, reconciliation sheet | `excel/civicinsight_workbook.xlsx` (`src/build_workbook.py`) | | | P3-1 to P3-6 |
+| Power BI / QGIS | — | — | | | Phase 4 deferred; Phase 5 |
 
 Plain-language explanations of the Phase 0–2 concepts (ETL, quarantine, keys, star schema,
 joins, KPIs, backlog reconciliation, why SQLite, role relevance) are in
@@ -66,6 +67,28 @@ foreign keys and check constraints, so the database itself rejects an unknown wa
 before receipt. KPIs are defined in writing first, then calculated separately in Python and
 SQL. The pipeline fails if any of 160 comparisons disagree, and both are tested against a
 fixture I can calculate by hand."
+
+## Phase 3: Excel
+
+**What and why.** Most council performance reporting still lands in Excel. Building KPIs as
+formulas over a structured table, rather than typing numbers in, makes a workbook auditable:
+anyone can click a cell and see how the figure was produced.
+
+**Relevance to the role.** The vacancy asks for reporting that complies with specifications and
+for accurate, high-quality data. A reconciliation sheet that proves the spreadsheet agrees with
+the source system is the kind of control a performance analyst is expected to build.
+
+**What you must understand:**
+1. A structured reference (`tblCases[received_date]`) and why it is safer than `C2:C5001`.
+2. Why Received uses `received_date` and Resolved uses `closed_date`, in Excel just as in SQL.
+3. How the named parameters (`PeriodStart`, `PeriodEnd`, `Snapshot`) let one workbook report any period.
+4. Why the overdue count needs `SUMPRODUCT`: `COUNTIFS` can't compare two columns on the same row.
+5. Why a mean is `SUMIFS ÷ COUNTIFS` over the eligible cases, not an average of service averages.
+6. What a PivotTable is good for (fast exploration) and why the controlled KPI definitions live in formulas and SQL instead.
+7. The difference between a grey fixed value and a white formula, and why the Reconciliation sheet compares them.
+
+**Interview explanation.** Write your own in the learning-log table below after P3-6 (see the
+prompt at the end of `excel/BUILD_GUIDE.md`).
 
 ## Elvis's entries
 

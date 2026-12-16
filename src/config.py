@@ -106,6 +106,10 @@ class Paths:
         return self.root / "outputs" / "tables"
 
     @property
+    def workbook(self) -> Path:
+        return self.root / "excel" / "civicinsight_workbook.xlsx"
+
+    @property
     def reports_dir(self) -> Path:
         return self.root / "reports"
 

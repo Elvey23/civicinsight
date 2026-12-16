@@ -17,7 +17,14 @@ Each session is 30–90 minutes. Do them in order.
 | P2-2 | SQL exercises E4–E5 (stretch + data quality) | 2 | 45 min | Not started |
 | P2-3 | Explain the backlog reconciliation in your own words | 2 | 20 min | Not started |
 | P2-4 | Interpret the investigation flags | 2 | 30 min | Not started |
-| P3–P6 | Excel, Power BI, QGIS, report | 3–6 | — | Guides follow in later phases |
+| P3-1 | Excel: explore the workbook and predict a period change | 3 | 10 min | Not started |
+| P3-2 | Excel: XLOOKUP service and ward names | 3 | 20 min | Not started |
+| P3-3 | Excel: PivotTables, PivotChart, pivot reconciliation | 3 | 30 min | Not started |
+| P3-4 | Excel: your own COUNTIFS / SUMIFS by priority | 3 | 20 min | Not started |
+| P3-5 | Excel: date calculations (days open, overdue flag) | 3 | 15 min | Not started |
+| P3-6 | Excel: conditional formatting, filtering, sorting | 3 | 15 min | Not started |
+| P4 | Power BI | 4 | — | **Deferred** (no Windows PC yet; see PROJECT_STATUS B1) |
+| P5–P6 | QGIS map, management report | 5–6 | — | Guides follow in later phases |
 
 ---
 
@@ -111,3 +118,11 @@ Open `outputs/tables/q11_service_months_requiring_investigation.csv`.
    in **closure** months Nov–Dec. Why the shift?
 4. Write two sentences you would put in a management report about these flags. Separate
    *observation* from *hypothesis*.
+
+---
+
+## Sessions 5 and 6 (Excel): P3-1 to P3-6
+
+The full steps are in **`excel/BUILD_GUIDE.md`**. Work in your own copy,
+`excel/civicinsight_workbook_elvis.xlsx`, because the pipeline rebuilds the generated workbook
+on every run.
