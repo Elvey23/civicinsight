@@ -22,12 +22,12 @@ evidence.
 | 14 | Management report from actual outputs | PENDING | Phase 6 (needs candidate interpretation) |
 | 15 | Executed passing tests | PASS | 89 passed, 0 failed (see PROJECT_STATUS) |
 | 16 | Verified setup and reproduction instructions | PASS (macOS) · Windows untested | 15 Dec 2026: fresh `git clone` into a temporary folder, new venv, `pip install -r requirements.txt`, `python -m src.run_pipeline`. Result: 79 passed, and the regenerated outputs were byte-identical to the committed ones (`git status` clean). Not yet tried on Windows. |
-| 17 | Complete README | PARTIAL | Phases 0–2 documented. GUI sections pending. |
+| 17 | Complete README | PARTIAL | Pipeline, data model, QA, limitations, future improvements, contributions and documentation map done (16 Dec 2026). Links checked by `tests/test_docs.py`. Real GUI outputs and findings are pending. |
 | 18 | Synthetic disclaimers present | PASS | README, data dictionary, ward summary `data_note`, simulated return label, DQ report |
 | 19 | No confidential information | PASS | Only specified fields generated. `test_no_personal_data_patterns`. CV git-ignored. |
 | 20 | No unauthorised costs or unrelated repository changes | PASS | No purchases or installs beyond the project venv. Only `~/Projects/civicinsight` changed. |
 | 21 | Candidate contributions accurately recorded | PASS (so far) | LEARNING_LOG separates AI and candidate work. No candidate work claimed yet. |
-| 22 | Independent (Codex) findings addressed or documented | PENDING | Phase 7 |
+| 22 | Independent (Codex) findings addressed or documented | PENDING | Review brief ready: `docs/CODEX_REVIEW_HANDOVER.md`. Review not yet run. |
 | 23 | Limitations disclosed | PARTIAL | KPI_DEFINITIONS, DECISION_LOG, DQ report. To be consolidated in README and the management report. |
 
 **Core Python/SQL acceptance (criteria 1–9, 15):** all PASS, with automated evidence.

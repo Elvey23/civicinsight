@@ -41,7 +41,9 @@ ONS ward boundaries ──┤
                       ▼
   build_workbook.py → excel/civicinsight_workbook.xlsx (live formulas, charts, reconciliation sheet)
                       ▼
-  pytest             89 automated tests
+  build_report_evidence.py → reports/management_report_evidence.md (observations only)
+                      ▼
+  pytest             122 automated tests
 ```
 
 ## Tech stack
@@ -62,11 +64,12 @@ git clone <this repository> civicinsight && cd civicinsight
 python3 -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m src.run_pipeline             # generate → clean → validate → database → queries → exports → workbook → tests
+python -m src.run_pipeline             # generate → clean → validate → database → queries → exports → workbook → evidence → tests
 ```
 
 Pipeline only: `python -m src.run_pipeline --skip-tests`. Tests only: `python -m pytest -q`.
-Tested with Python 3.14.4 on macOS (Apple Silicon). The same seed reproduces identical files.
+Tested with Python 3.14.4 on macOS (Apple Silicon), including a clean clone and fresh install. The same seed
+reproduces identical files. Windows has not been tested yet.
 
 ## Analytical questions answered (`sql/analysis_queries.sql`)
 
@@ -85,8 +88,10 @@ KPI definitions: [docs/KPI_DEFINITIONS.md](docs/KPI_DEFINITIONS.md).
 
 ## Results (synthetic)
 
-Headline figures and findings will be written up in the management insight report (Phase 6).
-Current figures from the simulation are in [outputs/tables/rpt_kpi_summary.csv](outputs/tables/rpt_kpi_summary.csv).
+Headline figures are regenerated on every run in the evidence pack,
+[reports/management_report_evidence.md](reports/management_report_evidence.md) (observations only).
+Interpretation and recommendations belong in
+[reports/management_insight_report.md](reports/management_insight_report.md), which is in progress and written by Elvis.
 Patterns in the data were deliberately configured (see decision D14), so any "finding"
 rediscovers a simulation parameter and is presented as such.
 
@@ -97,6 +102,26 @@ rediscovers a simulation parameter and is presented as such.
 - The simulation starts with an empty backlog on 1 January 2025.
 - Target attainment for recent months is biased upwards, because late cases still open are not yet counted (right-censoring).
 - The simulated reporting return is an internal illustration, **not** a statutory return.
+
+## Future improvements
+
+- Run against a server database (for example SQL Server or PostgreSQL) with scheduled refresh, rather than a rebuilt file.
+- Population-adjusted ward rates using official ONS mid-year estimates, if a real use case justified them.
+- Power BI report published to a workspace with row-level security, once a Windows environment is available.
+- Test on Windows and measure test coverage.
+
+## Documentation map
+
+| Document | Purpose |
+| --- | --- |
+| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Current state, verified results, blockers |
+| [docs/KPI_DEFINITIONS.md](docs/KPI_DEFINITIONS.md) | Every KPI, defined before it was calculated |
+| [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Fields, rules and ER diagram |
+| [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | Significant decisions and assumptions |
+| [docs/CONCEPTS_EXPLAINED.md](docs/CONCEPTS_EXPLAINED.md) | Plain-language explanations |
+| [docs/ACCEPTANCE_CHECKLIST.md](docs/ACCEPTANCE_CHECKLIST.md) | Acceptance criteria with evidence |
+| [docs/CODEX_REVIEW_HANDOVER.md](docs/CODEX_REVIEW_HANDOVER.md) | Brief for the independent review |
+| [excel/BUILD_GUIDE.md](excel/BUILD_GUIDE.md), [gis/BUILD_GUIDE.md](gis/BUILD_GUIDE.md), [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) | Step-by-step GUI guides |
 
 ## Contributions
 

@@ -15,7 +15,7 @@
 | 4. Power BI | **DEFERRED** (B1) | You have no Windows PC at present and chose to come back to it later (16 Dec 2026, D28). `powerbi/MODEL_SPECIFICATION.md`, `DAX_MEASURES.md` and `BUILD_GUIDE.md` are ready but **not executed**. No PBIX or screenshots exist. |
 | 5. GIS | PARTIAL: data ready, guide written, map work **PENDING** | Official ONS boundaries verified and join keys tested. QGIS 3.44.16 LTR installed (B2 resolved). `gis/BUILD_GUIDE.md` written (P5-1 to P5-5). Your import, join, reconciliation and map are still to do. |
 | 6. Reporting / portfolio | PARTIAL: groundwork done (AI) · your writing **PENDING** | `reports/management_report_evidence.md` is regenerated every run (observations only, E1–E9). `reports/management_insight_report.md` is a template the pipeline never touches; every interpretation is yours. `docs/INTERVIEW_PREPARATION.md` is a draft for you to personalise (D31). |
-| 7. Independent review | PENDING | Codex handover after the core build. |
+| 7. Independent review | PENDING: brief ready | `docs/CODEX_REVIEW_HANDOVER.md` (scope, areas, severity scale, finding template). Review not yet run. |
 
 ## Environment (verified 14 December 2026)
 
@@ -55,7 +55,7 @@ These figures are **synthetic** and describe the simulation only.
 ## Tests
 
 Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
-Result: **97 passed, 0 failed** (about 6 s), 16 Dec 2026, after Phase 6 groundwork (+8 in `test_report_evidence.py`). Earlier on 16 Dec: 89 passed. Two consecutive pipeline runs produced a byte-identical workbook.
+Result: **122 passed, 0 failed** (about 6 s), 16 Dec 2026, after the README update and review brief (+25 link checks in `test_docs.py`). Earlier on 16 Dec: 97, then 89. Two consecutive pipeline runs produced a byte-identical workbook.
 (15 Dec 2026, before Phase 3: 79 passed.)
 
 **Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
@@ -88,4 +88,4 @@ None yet. All work so far is AI implementation and is labelled as such. Your exe
 2. **Elvis:** Excel Sessions 5–6 (`excel/BUILD_GUIDE.md`, about 2 h in total), then QGIS Sessions 7–8 (`gis/BUILD_GUIDE.md`, about 2¼ h). Both can be done in any order after Session 1.
 3. **Elvis (when possible):** tell Claude when you can use a Windows PC, to restart Phase 4.
 4. **Codex:** independent review of the core Python/SQL pipeline and the workbook builder.
-5. **Claude (next):** README consolidation (spec §20) and the Codex review handover (Phase 7). Your management report comes first.
+5. **Claude (next):** act on Codex findings once the review is run; Phase 4 when a Windows PC is available. Claude's other independent work is done, so your exercises and report come next.
