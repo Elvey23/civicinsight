@@ -58,11 +58,16 @@ CREATE TABLE dim_ward (
 -- Fact
 -- ---------------------------------------------------------------------
 CREATE TABLE fact_cases (
-    case_id            TEXT    PRIMARY KEY,
+    -- STRICT (below) makes SQLite reject values of the wrong type, e.g. '1.5' or 'bad' in an
+    -- INTEGER column. Without it, SQLite's flexible typing would store them (Codex CX-01).
+    -- "x IS date(x)" is used rather than "x = date(x)": date() returns NULL for an invalid date,
+    -- and a CHECK that evaluates to NULL passes, whereas IS gives a plain false.
+    case_id            TEXT    NOT NULL PRIMARY KEY
+                               CHECK (case_id GLOB 'CI25-[0-9][0-9][0-9][0-9][0-9][0-9]'),
     source_row         INTEGER NOT NULL UNIQUE REFERENCES stg_cases_raw(source_row),
-    received_date      TEXT    NOT NULL CHECK (received_date = date(received_date)),
+    received_date      TEXT    NOT NULL CHECK (received_date IS date(received_date)),
     received_date_key  INTEGER NOT NULL REFERENCES dim_date(date_key),
-    closed_date        TEXT    CHECK (closed_date IS NULL OR closed_date = date(closed_date)),
+    closed_date        TEXT    CHECK (closed_date IS date(closed_date)),
     closed_date_key    INTEGER REFERENCES dim_date(date_key),
     service_code       TEXT    NOT NULL REFERENCES dim_service(service_code),
     case_type          TEXT    NOT NULL,
@@ -76,16 +81,20 @@ CREATE TABLE fact_cases (
                            'Pending', 'Compliance achieved', 'No breach found',
                            'Enforcement action completed', 'Closed without resolution')),
     target_days        INTEGER NOT NULL CHECK (target_days > 0),
-    resolution_days    INTEGER CHECK (resolution_days IS NULL OR resolution_days >= 0),
-    within_target      INTEGER CHECK (within_target IS NULL OR within_target IN (0, 1)),
+    resolution_days    INTEGER,
+    within_target      INTEGER,
     -- Lifecycle rules enforced by the database itself:
     CHECK (closed_date IS NULL OR closed_date >= received_date),
     CHECK ((case_status = 'Closed') = (closed_date IS NOT NULL)),
     CHECK ((case_status = 'Closed') = (outcome <> 'Pending')),
-    CHECK ((closed_date IS NULL) = (closed_date_key IS NULL)),
-    CHECK ((closed_date IS NULL) = (resolution_days IS NULL)),
-    CHECK ((closed_date IS NULL) = (within_target IS NULL))
-);
+    -- Date keys must describe the same day as the dates they stand for:
+    CHECK (received_date_key IS CAST(strftime('%Y%m%d', received_date) AS INTEGER)),
+    CHECK (closed_date_key IS CAST(strftime('%Y%m%d', closed_date) AS INTEGER)),
+    -- Stored derived values must agree with the dates and target they come from:
+    CHECK (resolution_days IS CAST(julianday(closed_date) - julianday(received_date) AS INTEGER)),
+    CHECK (within_target IS CASE WHEN closed_date IS NULL THEN NULL
+                                 WHEN resolution_days <= target_days THEN 1 ELSE 0 END)
+) STRICT;
 
 -- A few indexes on the columns used most for filtering and joining.
 CREATE INDEX ix_fact_received_date ON fact_cases (received_date);

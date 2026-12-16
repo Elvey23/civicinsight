@@ -48,7 +48,7 @@ def test_referential_integrity(db):
 
 
 def _valid_fact(**overrides):
-    row = dict(case_id="TEST-1", source_row=1, received_date="2025-03-01", received_date_key=20250301,
+    row = dict(case_id="CI25-999999", source_row=1, received_date="2025-03-01", received_date_key=20250301,
                closed_date=None, closed_date_key=None, service_code="ECR", case_type="Littering",
                ward_code="E05011368", priority="Low", case_status="Open",
                intervention_type="Awaiting assessment", outcome="Pending", target_days=14,
@@ -72,6 +72,17 @@ def _insert(conn, row):
     {"case_status": "Closed", "closed_date": "2025-02-01", "closed_date_key": 20250201,
      "outcome": "Compliance achieved", "resolution_days": 0, "within_target": 1},  # closed before received
     {"case_status": "Closed"},                                      # closed with no closed_date
+    # Codex CX-01: each of these was accepted before the schema was tightened.
+    {"case_id": None},                                              # NULL primary key
+    {"case_id": "BAD"},                                             # malformed case reference
+    {"received_date": "0000-bad"},                                  # not a real date
+    {"received_date_key": 20250302},                                # key disagrees with received_date
+    {"target_days": 1.5},                                           # not a whole number (STRICT)
+    {"target_days": "bad"},                                         # text in an INTEGER column (STRICT)
+    {"case_status": "Closed", "closed_date": "2025-03-11", "closed_date_key": 20250311,
+     "outcome": "Compliance achieved", "resolution_days": 10, "within_target": 0},  # within_target reversed
+    {"case_status": "Closed", "closed_date": "2025-03-11", "closed_date_key": 20250311,
+     "outcome": "Compliance achieved", "resolution_days": 3, "within_target": 1},   # wrong resolution_days
 ])
 def test_database_rejects_invalid_rows(pipeline_run, overrides):
     conn = connect(pipeline_run["paths"].database)
