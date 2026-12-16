@@ -11,7 +11,6 @@ source_row,case_id,defect_type,expected_treatment,detail
 615,CI25-000616,format_variant,correct,lower-case ward_code
 631,CI25-003108,invalid_ward,quarantine,ward_code 'UNKNOWN' not in reference
 667,CI25-004786,invalid_target_days,quarantine,target_days '3.5'
-702,CI25-002018,exact_duplicate,remove_duplicate,identical copy of an existing record
 707,CI25-000707,format_variant,correct,upper-case priority
 719,CI25-001170,missing_mandatory,quarantine,blank case_type
 791,CI25-002108,invalid_ward,quarantine,ward_code 'E0501136' not in reference
@@ -26,7 +25,6 @@ source_row,case_id,defect_type,expected_treatment,detail
 1122,CI25-004947,inconsistent_status,quarantine,Closed but outcome is Pending
 1128,CI25-001025,invalid_ward,quarantine,ward_code 'E05O11361' not in reference
 1137,CI25-001136,format_variant,correct,lower-case service_category with trailing space
-1170,CI25-004765,exact_duplicate,remove_duplicate,identical copy of an existing record
 1222,CI25-005039,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
 1246,CI25-002068,invalid_date,quarantine,non-ISO date format
 1366,CI25-001605,inconsistent_status,quarantine,Closed but outcome is Pending
@@ -37,7 +35,7 @@ source_row,case_id,defect_type,expected_treatment,detail
 1640,CI25-001636,format_variant,correct,lower-case case_status
 1677,CI25-004204,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
 1798,CI25-000116,missing_mandatory,quarantine,blank service_category
-2202,CI25-003558,exact_duplicate,remove_duplicate,identical copy of an existing record
+2018,CI25-002018,exact_duplicate,remove_duplicate,identical copy of an existing record
 2227,CI25-001837,exact_duplicate,remove_duplicate,identical copy of an existing record
 2230,CI25-003742,closure_before_receipt,quarantine,closed_date earlier than received_date
 2268,CI25-004834,invalid_target_days,quarantine,target_days '-5'
@@ -50,7 +48,6 @@ source_row,case_id,defect_type,expected_treatment,detail
 2459,CI25-000268,invalid_ward,quarantine,ward_code 'UNKNOWN' not in reference
 2522,CI25-002518,format_variant,correct,whitespace around ward_code
 2525,CI25-002521,format_variant,correct,lower-case ward_code
-2568,CI25-003318,exact_duplicate,remove_duplicate,identical copy of an existing record
 2570,CI25-003776,missing_mandatory,quarantine,blank ward_code
 2606,CI25-002602,format_variant,correct,lower-case service_category with trailing space
 2677,CI25-002523,invalid_service_category,quarantine,service not in catalogue
@@ -63,10 +60,9 @@ source_row,case_id,defect_type,expected_treatment,detail
 3017,CI25-000721,exact_duplicate,remove_duplicate,identical copy of an existing record
 3126,CI25-001076,closure_before_receipt,quarantine,closed_date earlier than received_date
 3202,CI25-002386,inconsistent_status,quarantine,Closed but no closed_date
-3247,CI25-004648,exact_duplicate,remove_duplicate,identical copy of an existing record
 3267,CI25-003254,format_variant,correct,upper-case priority
 3294,CI25-003281,format_variant,correct,whitespace around ward_code
-3312,CI25-004980,exact_duplicate,remove_duplicate,identical copy of an existing record
+3332,CI25-003318,exact_duplicate,remove_duplicate,identical copy of an existing record
 3404,CI25-000554,exact_duplicate,remove_duplicate,identical copy of an existing record
 3493,CI25-004101,missing_mandatory,quarantine,blank received_date
 3496,CI25-001971,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
@@ -75,6 +71,7 @@ source_row,case_id,defect_type,expected_treatment,detail
 3572,CI25-003556,format_variant,correct,upper-case priority
 3573,CI25-003557,format_variant,correct,lower-case service_category with trailing space
 3574,CI25-002483,invalid_ward,quarantine,ward_code 'E05O11361' not in reference
+3575,CI25-003558,exact_duplicate,remove_duplicate,identical copy of an existing record
 3593,CI25-004478,closure_before_receipt,quarantine,closed_date earlier than received_date
 3612,CI25-003327,invalid_service_category,quarantine,service not in catalogue
 3673,CI25-004009,missing_mandatory,quarantine,blank received_date
@@ -97,12 +94,15 @@ source_row,case_id,defect_type,expected_treatment,detail
 4334,CI25-004035,missing_mandatory,quarantine,blank service_category
 4338,CI25-004224,conflicting_duplicate,quarantine,same case_id with different ward_code and priority
 4572,CI25-000807,inconsistent_status,quarantine,Closed but no closed_date
-4656,CI25-004689,exact_duplicate,remove_duplicate,identical copy of an existing record
+4667,CI25-004648,exact_duplicate,remove_duplicate,identical copy of an existing record
+4708,CI25-004689,exact_duplicate,remove_duplicate,identical copy of an existing record
+4784,CI25-004765,exact_duplicate,remove_duplicate,identical copy of an existing record
 4826,CI25-000500,missing_mandatory,quarantine,blank priority
 4858,CI25-003561,invalid_ward,quarantine,ward_code 'WARD-99' not in reference
 4956,CI25-001109,invalid_ward,quarantine,ward_code 'WARD-99' not in reference
 4971,CI25-002659,exact_duplicate,remove_duplicate,identical copy of an existing record
 4999,CI25-004979,format_variant,correct,lower-case case_status
+5000,CI25-004980,exact_duplicate,remove_duplicate,identical copy of an existing record
 5016,CI25-004541,invalid_date,quarantine,impossible calendar date
 5049,CI25-002593,missing_mandatory,quarantine,blank target_days
 5060,CI25-005040,format_variant,correct,lower-case case_status

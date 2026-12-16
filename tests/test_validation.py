@@ -145,8 +145,10 @@ def test_each_injected_defect_triggers_the_expected_rule(pipeline_run, manifest)
 
 def test_exact_duplicates_removed_match_manifest(pipeline_run, manifest):
     removed = pd.read_csv(pipeline_run["paths"].duplicates_removed, dtype=str)
-    expected = manifest.loc[manifest["defect_type"] == "exact_duplicate", "case_id"]
-    assert sorted(removed["case_id"]) == sorted(expected)
+    expected = manifest.loc[manifest["defect_type"] == "exact_duplicate", ["source_row", "case_id"]]
+    # Codex CX-03: compare the exact rows, not just the case IDs.
+    assert set(zip(removed["source_row"].astype(int), removed["case_id"])) == \
+        set(zip(expected["source_row"].astype(int), expected["case_id"]))
 
 
 def test_format_variants_corrected_not_quarantined(pipeline_run, manifest):

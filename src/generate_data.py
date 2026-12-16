@@ -263,11 +263,23 @@ def generate(settings: dict, paths: Paths, seed: int | None = None) -> dict:
     for n, index in enumerate(format_indexes):
         detail = _apply_format_variant(valid[index], n % 5)
         rows[index] = (valid[index], "format_variant", "correct", detail)
+    duplicate_pairs = []
     for index in duplicate_indexes:
-        defect_records.append((dict(valid[index]), "exact_duplicate", "remove_duplicate",
-                               "identical copy of an existing record"))
+        record = (dict(valid[index]), "exact_duplicate", "remove_duplicate", "identical copy of an existing record")
+        defect_records.append(record)
+        duplicate_pairs.append((valid[index], record))
     for record in defect_records:
         rows.insert(rng.randint(0, len(rows)), record)
+
+    # Cleaning keeps the FIRST of two identical rows. A copy can be inserted above its
+    # original, so the manifest must label whichever of the pair comes second as the
+    # duplicate. The two rows are identical, so swapping their labels leaves the extract
+    # itself unchanged (Codex CX-03).
+    for original, record in duplicate_pairs:
+        original_at = next(i for i, entry in enumerate(rows) if entry[0] is original)
+        copy_at = next(i for i, entry in enumerate(rows) if entry is record)
+        if copy_at < original_at:
+            rows[copy_at], rows[original_at] = rows[original_at], rows[copy_at]
 
     with open(paths.raw_cases, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=RAW_COLUMNS)
