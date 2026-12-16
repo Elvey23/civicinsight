@@ -13,7 +13,7 @@
 | 2. SQLite / SQL | **COMPLETE (AI implementation)** · candidate tasks **PENDING** | Schema, 13 analytical + 7 reporting queries, KPI reconciliation, 5 candidate exercises with a checker. Exercises P2-1 to P2-4 not started. |
 | 3. Excel | PENDING | Inputs exist (`data/processed/model/*.csv`, `outputs/tables/*.csv`). Excel for Mac 16.114.1 is available. Workbook and build guide are next. |
 | 4. Power BI | **BLOCKED** (environment) | Power BI Desktop is Windows-only and not available on this Mac. See Blockers. Model, DAX and build guide can still be prepared. |
-| 5. GIS | PARTIAL: data ready, QGIS GUI **BLOCKED** | Official ONS boundaries verified and join keys tested. QGIS is not installed. |
+| 5. GIS | PARTIAL: data ready, QGIS installed, map work **PENDING** | Official ONS boundaries verified and join keys tested. QGIS 3.44.16 LTR installed 15 Dec 2026 (B2 resolved). The QGIS build guide and your import, join and map work are still to do. |
 | 6. Reporting / portfolio | PENDING | Data quality report is generated automatically. Management insight report needs candidate interpretation. |
 | 7. Independent review | PENDING | Codex handover after the core build. |
 
@@ -30,7 +30,7 @@
 | Excel | Microsoft Excel for Mac 16.114.1: **available** |
 | Power BI Desktop | **Not available.** No macOS version exists. |
 | Power BI Service | Unknown. Not checked, and no organisational account assumed. |
-| QGIS | **Not installed** |
+| QGIS | **3.44.16 LTR 'Solothurn'** installed 15 Dec 2026 in `/Applications/QGIS.app` (official qgis.org installer, notarised, signed by the Open Source Geospatial Foundation). Bundles GDAL 3.13.3 and PROJ 9.8.1. Only checked from the command line so far. The QGIS window has not been opened. |
 | Network access to ONS | Available. Boundaries downloaded 14 Dec 2026. |
 
 ## Verified results (actual run, seed 20251231)
@@ -71,7 +71,7 @@ raw text, and the code was not changed. Coverage percentage has not been measure
 | # | Blocker | Impact | Options (your decision, no cost incurred) |
 | --- | --- | --- | --- |
 | B1 | **Power BI Desktop has no macOS version.** | A genuine Power BI report cannot be built on this Mac. | (a) A Windows PC you already have access to (home, family, library). (b) Power BI Service (web) through an account you already hold. Report editing in the browser is limited. (c) A free Windows trial VM would need your approval. On Apple Silicon this means Windows 11 ARM under UTM or Parallels, and the Power BI Desktop ARM build or emulation must be checked first. |
-| B2 | **QGIS not installed.** | The ward map cannot be built yet. | QGIS is free (qgis.org, LTR for macOS). Installing it needs your approval because it is a software install. Everything else is ready. |
+| B2 | ~~QGIS not installed.~~ **Resolved 15 Dec 2026.** | None. QGIS 3.44.16 LTR is installed (see Environment and D27). | — |
 
 ## Candidate participation so far
 
@@ -82,6 +82,6 @@ None yet. All work so far is AI implementation and is labelled as such. Your exe
 ## Next actions
 
 1. **Elvis (about 45 min):** Session 1 in `docs/USER_EXERCISES.md` (P1-1 run the pipeline, P1-2 trace a record).
-2. **Elvis (decision):** tell Claude which Power BI option (B1) is available to you, and whether to proceed with installing QGIS (B2).
+2. **Elvis (decision):** tell Claude which Power BI option (B1) is available to you. (B2 QGIS is resolved.)
 3. **Codex:** independent review of the core Python/SQL pipeline (Phases 0–2 are ready for it).
 4. **Claude (next session):** Phase 3. Generate the Excel workbook inputs and formatted workbook, and write `excel/BUILD_GUIDE.md` (pivot tables, XLOOKUP, COUNTIFS/SUMIFS, conditional formatting, reconciliation). Prepare the Power BI model specification, DAX measures and build guide in parallel, so they're ready when B1 is resolved.

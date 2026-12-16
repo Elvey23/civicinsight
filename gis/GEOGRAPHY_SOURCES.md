@@ -66,4 +66,4 @@ the ward codes before reusing this join.
 
 - Official boundaries obtained and verified: **done** (automated check: `tests/test_generation.py::test_ward_reference_matches_official_source`).
 - Join keys prepared, and every one of the 32 summary rows matches a boundary (`tests/test_pipeline.py::test_gis_export_covers_every_ward_and_reconciles`): **done**.
-- QGIS import, join, choropleth, export and project file: **PENDING**. QGIS is not installed, and the candidate must perform the join and styling personally (Phase 5).
+- QGIS import, join, choropleth, export and project file: **PENDING**. QGIS 3.44.16 LTR is installed (15 Dec 2026). The candidate must perform the join and styling personally (Phase 5).
