@@ -130,7 +130,7 @@ excluded. The three things that most often go wrong:
    why "outstanding" is calculated from the dates, not from `case_status`.
 
 **Independent checking:** the KPIs are calculated twice, once in Python (`src/metrics.py`) and
-once in SQL (`sql/reporting_queries.sql`), and the pipeline fails if any of the 160 comparisons
+once in SQL (`sql/reporting_queries.sql`), and the pipeline fails if any of the 182 comparisons
 disagree. Agreement alone could hide a shared mistake, so both are also tested against ten
 fixture cases whose answers were worked out by hand (`tests/test_metrics.py`).
 

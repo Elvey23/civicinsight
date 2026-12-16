@@ -12,7 +12,7 @@ evidence.
 | 4 | Raw data retained unchanged | PASS | `test_raw_extract_is_never_modified`. `stg_cases_raw` holds the raw values. |
 | 5 | SQLite operational with enforced integrity | PASS | `test_referential_integrity`, `test_database_rejects_invalid_rows` (8 cases) |
 | 6 | Required SQL executes | PASS | `test_every_named_query_executes` (20 queries), `test_sql_exercise_solutions_execute` |
-| 7 | KPIs documented and independently verified | PASS | `docs/KPI_DEFINITIONS.md`. Hand-calculated fixtures for Python and SQL (`test_metrics.py`). 160/160 Python-SQL comparisons match. |
+| 7 | KPIs documented and independently verified | PASS | `docs/KPI_DEFINITIONS.md`. Hand-calculated fixtures for Python and SQL (`test_metrics.py`). 182/182 Python-SQL comparisons match (160 before the Codex fix CX-04 added completeness totals and percentages). |
 | 8 | Repeat runs without duplication | PASS | `test_repeat_run_does_not_duplicate_and_is_identical` |
 | 9 | Cross-output totals reconcile (Python/SQL) | PASS | `q12_source_reconciliation` 9/9, `test_cross_output_totals_agree` |
 | 10 | Cross-output totals reconcile (Excel, Power BI, GIS) | PARTIAL | Excel: 15/15 MATCH after recalculation in Excel for Mac (D29). GIS input reconciles (`test_gis_export_covers_every_ward_and_reconciles`); QGIS join not built yet. Power BI deferred. |
@@ -27,7 +27,7 @@ evidence.
 | 19 | No confidential information | PASS | Only specified fields generated. `test_no_personal_data_patterns`. CV git-ignored. |
 | 20 | No unauthorised costs or unrelated repository changes | PASS | No purchases or installs beyond the project venv. Only `~/Projects/civicinsight` changed. |
 | 21 | Candidate contributions accurately recorded | PASS (so far) | LEARNING_LOG separates AI and candidate work. No candidate work claimed yet. |
-| 22 | Independent (Codex) findings addressed or documented | PENDING | Review brief ready: `docs/CODEX_REVIEW_HANDOVER.md`. Review not yet run. |
+| 22 | Independent (Codex) findings addressed or documented | PASS (Python/SQL) · DAX pending | Review run 16 Dec 2026: 0 critical, 5 major, 6 minor. All 11 fixed, each with a test: `docs/CODEX_REVIEW_FINDINGS.md`. CX-05 and CX-08 (DAX) are unverified until Power BI is available. |
 | 23 | Limitations disclosed | PARTIAL | KPI_DEFINITIONS, DECISION_LOG, DQ report. To be consolidated in README and the management report. |
 
 **Core Python/SQL acceptance (criteria 1–9, 15):** all PASS, with automated evidence.

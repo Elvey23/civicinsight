@@ -65,7 +65,7 @@ with zero cost and zero setup.
 **Interview explanation (about 30 seconds).** "I designed a star schema in SQLite with enforced
 foreign keys and check constraints, so the database itself rejects an unknown ward or a closure
 before receipt. KPIs are defined in writing first, then calculated separately in Python and
-SQL. The pipeline fails if any of 160 comparisons disagree, and both are tested against a
+SQL. The pipeline fails if any of 182 comparisons disagree, and both are tested against a
 fixture I can calculate by hand."
 
 ## Phase 3: Excel

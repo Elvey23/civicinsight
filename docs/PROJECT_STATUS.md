@@ -1,6 +1,6 @@
 # Project status
 
-**Last updated:** 16 December 2026 (Phase 3 Excel built; Power BI deferred; QGIS and Power BI guides written)
+**Last updated:** 17 December 2026 (all 11 Codex review findings fixed; 140 tests pass)
 **Current phase:** Phase 3 AI implementation complete; your Excel exercises are next. Phase 4 (Power BI) is **deferred** until a Windows PC is available. Phase 5 (QGIS) is ready for you to start.
 **Target completion:** before 27 December 2026. **Application deadline:** 3 January 2027, 23:59.
 
@@ -15,7 +15,7 @@
 | 4. Power BI | **DEFERRED** (B1) | You have no Windows PC at present and chose to come back to it later (16 Dec 2026, D28). `powerbi/MODEL_SPECIFICATION.md`, `DAX_MEASURES.md` and `BUILD_GUIDE.md` are ready but **not executed**. No PBIX or screenshots exist. |
 | 5. GIS | PARTIAL: data ready, guide written, map work **PENDING** | Official ONS boundaries verified and join keys tested. QGIS 3.44.16 LTR installed (B2 resolved). `gis/BUILD_GUIDE.md` written (P5-1 to P5-5). Your import, join, reconciliation and map are still to do. |
 | 6. Reporting / portfolio | PARTIAL: groundwork done (AI) · your writing **PENDING** | `reports/management_report_evidence.md` is regenerated every run (observations only, E1–E9). `reports/management_insight_report.md` is a template the pipeline never touches; every interpretation is yours. `docs/INTERVIEW_PREPARATION.md` is a draft for you to personalise (D31). |
-| 7. Independent review | PENDING: brief ready | `docs/CODEX_REVIEW_HANDOVER.md` (scope, areas, severity scale, finding template). Review not yet run. |
+| 7. Independent review | **Findings fixed** · assessment PENDING | Codex review 16 Dec 2026: 0 critical, 5 major, 6 minor. All 11 fixed with tests (`docs/CODEX_REVIEW_FINDINGS.md`, D32). DAX fixes CX-05 and CX-08 unverified until Power BI. Simulated assessment still to do. |
 
 ## Environment (verified 14 December 2026)
 
@@ -42,7 +42,7 @@
 | Quarantined | 67 (each one matches an injected defect, with the expected rule) |
 | Accepted valid unique cases | 5,000 |
 | Rows corrected (whitespace/case) | 25 |
-| Python vs SQL KPI comparisons | 160 / 160 match |
+| Python vs SQL KPI comparisons | 182 / 182 match (160 before CX-04 added completeness totals and percentages) |
 | Source reconciliation checks | 9 / 9 PASS |
 | Received / resolved / outstanding at 31 Dec 2025 | 5,000 / 4,759 / 241 (51 overdue) |
 | Resolved within target | 77.3% (3,677 / 4,759) |
@@ -55,7 +55,7 @@ These figures are **synthetic** and describe the simulation only.
 ## Tests
 
 Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
-Result: **122 passed, 0 failed** (about 6 s), 16 Dec 2026, after the README update and review brief (+25 link checks in `test_docs.py`). Earlier on 16 Dec: 97, then 89. Two consecutive pipeline runs produced a byte-identical workbook.
+Result: **140 passed, 0 failed** (about 8 s), 17 Dec 2026, after the Codex fixes (+17 fix tests, each failing without its fix, and 1 link check for the new findings doc). Earlier: 122 (review brief and link checks), 97, then 89. Two consecutive pipeline runs produced a byte-identical workbook.
 (15 Dec 2026, before Phase 3: 79 passed.)
 
 **Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
@@ -87,5 +87,4 @@ None yet. All work so far is AI implementation and is labelled as such. Your exe
 1. **Elvis (about 45 min):** Session 1 in `docs/USER_EXERCISES.md` (P1-1 run the pipeline, P1-2 trace a record).
 2. **Elvis:** Excel Sessions 5–6 (`excel/BUILD_GUIDE.md`, about 2 h in total), then QGIS Sessions 7–8 (`gis/BUILD_GUIDE.md`, about 2¼ h). Both can be done in any order after Session 1.
 3. **Elvis (when possible):** tell Claude when you can use a Windows PC, to restart Phase 4.
-4. **Codex:** independent review of the core Python/SQL pipeline and the workbook builder.
-5. **Claude (next):** act on Codex findings once the review is run; Phase 4 when a Windows PC is available. Claude's other independent work is done, so your exercises and report come next.
+4. **Claude (next):** Phase 4 when a Windows PC is available, including checking the CX-05 and CX-08 DAX edge cases. Claude's other independent work is done, so your exercises and report come next.

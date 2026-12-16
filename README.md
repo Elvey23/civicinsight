@@ -37,7 +37,7 @@ ONS ward boundaries ──┤
   build_database.py → SQLite star schema with enforced keys and constraints
                       ▼
   export_data.py     SQL analysis → CSV for Excel / Power BI / QGIS
-                     Python-vs-SQL KPI reconciliation (160 checks) · data quality report
+                     Python-vs-SQL KPI reconciliation (182 checks) · data quality report
                       ▼
   build_workbook.py → excel/civicinsight_workbook.xlsx (live formulas, charts, reconciliation sheet)
                       ▼

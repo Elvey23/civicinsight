@@ -82,7 +82,7 @@ council service.
 
 | Check | Where |
 | --- | --- |
-| Python vs SQL: overall, per service, per month, per ward, completeness (160 comparisons) | `outputs/tables/kpi_reconciliation.csv` |
+| Python vs SQL: overall, per service, per month, per ward, completeness numerator, denominator and percentage (182 comparisons) | `outputs/tables/kpi_reconciliation.csv` |
 | Raw rows = accepted + quarantined + duplicates removed; every raw row accounted for once | `q12_source_reconciliation` |
 | Opening + received − resolved = case-level outstanding | `q12` check 5, `q03` every month |
 | Service, ward and month totals = overall total | `q12` checks 6–7, `tests/test_pipeline.py` |
