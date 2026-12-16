@@ -17,6 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.build_database import build, connect
+from src.build_report_evidence import build_evidence as build_report_evidence
 from src.build_workbook import build_workbook
 from src.clean_data import derive_fields, read_raw, remove_exact_duplicates, standardise
 from src.config import PROJECT_ROOT, Paths, load_settings
@@ -36,16 +37,16 @@ def run(settings: dict | None = None, output_root: Path = PROJECT_ROOT, seed: in
         if verbose:
             print(message)
 
-    log("[1/7] Verifying geography and generating the synthetic extract")
+    log("[1/8] Verifying geography and generating the synthetic extract")
     generated = generate(settings, paths, seed=seed)
     wards = read_ward_reference(paths)
 
-    log("[2/7] Standardising and removing exact duplicates")
+    log("[2/8] Standardising and removing exact duplicates")
     raw = read_raw(paths.raw_cases)
     standardised, corrections = standardise(raw, settings)
     deduplicated, duplicates = remove_exact_duplicates(standardised)
 
-    log("[3/7] Validating and quarantining")
+    log("[3/8] Validating and quarantining")
     accepted, quarantined, failures = validate(deduplicated, settings, {w["ward_code"] for w in wards})
     clean = derive_fields(accepted)
 
@@ -69,11 +70,11 @@ def run(settings: dict | None = None, output_root: Path = PROJECT_ROOT, seed: in
     pd.DataFrame(stage_counts, columns=["stage_order", "stage", "records", "description"]).to_csv(
         paths.stage_counts, index=False)
 
-    log("[4/7] Building the SQLite database")
+    log("[4/8] Building the SQLite database")
     build(paths.database, settings, wards, raw, clean, quarantined, failures, corrections, duplicates,
           stage_counts)
 
-    log("[5/7] Running SQL queries, exporting and reconciling")
+    log("[5/8] Running SQL queries, exporting and reconciling")
     conn = connect(paths.database)
     try:
         exported = export_all(conn, paths, settings, clean, raw, corrections)
@@ -87,8 +88,11 @@ def run(settings: dict | None = None, output_root: Path = PROJECT_ROOT, seed: in
     if len(mismatches) or len(failed_checks):
         raise RuntimeError(f"Reconciliation failed:\n{mismatches}\n{failed_checks}")
 
-    log("[6/7] Building the Excel workbook (excel/civicinsight_workbook.xlsx)")
+    log("[6/8] Building the Excel workbook (excel/civicinsight_workbook.xlsx)")
     build_workbook(paths, settings)
+
+    log("[7/8] Writing the management report evidence pack (reports/management_report_evidence.md)")
+    build_report_evidence(paths, settings)
 
     summary = {
         **generated,
@@ -99,7 +103,7 @@ def run(settings: dict | None = None, output_root: Path = PROJECT_ROOT, seed: in
         "kpi_checks_reconciled": int(reconciliation["match"].sum()),
         "source_checks_passed": int((source_checks["status"] == "PASS").sum()),
     }
-    log("[7/7] Pipeline complete: " + ", ".join(f"{k}={v}" for k, v in summary.items()))
+    log("[8/8] Pipeline complete: " + ", ".join(f"{k}={v}" for k, v in summary.items()))
     return summary
 
 

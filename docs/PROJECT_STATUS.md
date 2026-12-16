@@ -14,7 +14,7 @@
 | 3. Excel | **COMPLETE (AI implementation)** · candidate tasks **PENDING** | `excel/civicinsight_workbook.xlsx` (built by `src/build_workbook.py` on every run): Cases table, lookups, named parameters, live COUNTIFS/SUMIFS/AVERAGEIFS/SUMPRODUCT KPIs by service, month and ward, 3 native charts, conditional formatting, data quality and a Reconciliation sheet. Recalculated in Excel for Mac 16 Dec 2026: 15/15 MATCH (D29). No PivotTables: those are your exercises P3-1 to P3-6 in `excel/BUILD_GUIDE.md`. |
 | 4. Power BI | **DEFERRED** (B1) | You have no Windows PC at present and chose to come back to it later (16 Dec 2026, D28). `powerbi/MODEL_SPECIFICATION.md`, `DAX_MEASURES.md` and `BUILD_GUIDE.md` are ready but **not executed**. No PBIX or screenshots exist. |
 | 5. GIS | PARTIAL: data ready, guide written, map work **PENDING** | Official ONS boundaries verified and join keys tested. QGIS 3.44.16 LTR installed (B2 resolved). `gis/BUILD_GUIDE.md` written (P5-1 to P5-5). Your import, join, reconciliation and map are still to do. |
-| 6. Reporting / portfolio | PENDING | Data quality report is generated automatically. Management insight report needs candidate interpretation. |
+| 6. Reporting / portfolio | PARTIAL: groundwork done (AI) · your writing **PENDING** | `reports/management_report_evidence.md` is regenerated every run (observations only, E1–E9). `reports/management_insight_report.md` is a template the pipeline never touches; every interpretation is yours. `docs/INTERVIEW_PREPARATION.md` is a draft for you to personalise (D31). |
 | 7. Independent review | PENDING | Codex handover after the core build. |
 
 ## Environment (verified 14 December 2026)
@@ -55,7 +55,7 @@ These figures are **synthetic** and describe the simulation only.
 ## Tests
 
 Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
-Result: **89 passed, 0 failed, 0 warnings** (about 6 s), 16 Dec 2026. Two consecutive pipeline runs produced a byte-identical workbook.
+Result: **97 passed, 0 failed** (about 6 s), 16 Dec 2026, after Phase 6 groundwork (+8 in `test_report_evidence.py`). Earlier on 16 Dec: 89 passed. Two consecutive pipeline runs produced a byte-identical workbook.
 (15 Dec 2026, before Phase 3: 79 passed.)
 
 **Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
@@ -88,4 +88,4 @@ None yet. All work so far is AI implementation and is labelled as such. Your exe
 2. **Elvis:** Excel Sessions 5–6 (`excel/BUILD_GUIDE.md`, about 2 h in total), then QGIS Sessions 7–8 (`gis/BUILD_GUIDE.md`, about 2¼ h). Both can be done in any order after Session 1.
 3. **Elvis (when possible):** tell Claude when you can use a Windows PC, to restart Phase 4.
 4. **Codex:** independent review of the core Python/SQL pipeline and the workbook builder.
-5. **Claude (next):** Phase 6 groundwork: interview preparation notes and the management report skeleton, with every interpretation left for you to write.
+5. **Claude (next):** README consolidation (spec §20) and the Codex review handover (Phase 7). Your management report comes first.
