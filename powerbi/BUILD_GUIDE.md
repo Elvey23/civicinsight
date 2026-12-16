@@ -63,7 +63,10 @@ data*, and the reporting period and snapshot date in a text box.
 - Line chart: `dim_date[month_label]` on the axis, *Cases Received* and *Cases Resolved* as
   values.
 - Line or column chart: *Outstanding at Period End* by month (the backlog trend).
-- Slicers: `dim_service[service_category]` and `dim_date[month_label]` (or a date range).
+- Slicers: `dim_service[service_category]` and a **date range** slicer on `dim_date[full_date]`
+  (Between). A range can't have gaps, so the backlog roll-forward always reconciles. If you also
+  offer a month list slicer, add a card showing *Backlog Check*, which warns when the selected
+  months aren't continuous (CX-08).
 
 **Page 2: Service performance**
 - Clustered bar: Within Target Rate by service, with a constant line at your chosen threshold.
