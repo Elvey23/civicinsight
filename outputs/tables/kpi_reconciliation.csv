@@ -149,13 +149,35 @@ ward E05011379,received,47.0,47.0,True
 ward E05011380,received,102.0,102.0,True
 ward E05011381,received,82.0,82.0,True
 completeness,case_id populated,5082.0,5082.0,True
+completeness,case_id total_rows,5082.0,5082.0,True
+completeness,case_id completeness_pct,100.0,100.0,True
 completeness,received_date populated,5080.0,5080.0,True
+completeness,received_date total_rows,5082.0,5082.0,True
+completeness,received_date completeness_pct,99.96,99.96,True
 completeness,service_category populated,5080.0,5080.0,True
+completeness,service_category total_rows,5082.0,5082.0,True
+completeness,service_category completeness_pct,99.96,99.96,True
 completeness,case_type populated,5080.0,5080.0,True
+completeness,case_type total_rows,5082.0,5082.0,True
+completeness,case_type completeness_pct,99.96,99.96,True
 completeness,ward_code populated,5081.0,5081.0,True
+completeness,ward_code total_rows,5082.0,5082.0,True
+completeness,ward_code completeness_pct,99.98,99.98,True
 completeness,priority populated,5081.0,5081.0,True
+completeness,priority total_rows,5082.0,5082.0,True
+completeness,priority completeness_pct,99.98,99.98,True
 completeness,case_status populated,5081.0,5081.0,True
+completeness,case_status total_rows,5082.0,5082.0,True
+completeness,case_status completeness_pct,99.98,99.98,True
 completeness,intervention_type populated,5081.0,5081.0,True
+completeness,intervention_type total_rows,5082.0,5082.0,True
+completeness,intervention_type completeness_pct,99.98,99.98,True
 completeness,outcome populated,5081.0,5081.0,True
+completeness,outcome total_rows,5082.0,5082.0,True
+completeness,outcome completeness_pct,99.98,99.98,True
 completeness,target_days populated,5081.0,5081.0,True
+completeness,target_days total_rows,5082.0,5082.0,True
+completeness,target_days completeness_pct,99.98,99.98,True
 completeness,ALL MANDATORY FIELDS populated,50808.0,50808.0,True
+completeness,ALL MANDATORY FIELDS total_rows,50820.0,50820.0,True
+completeness,ALL MANDATORY FIELDS completeness_pct,99.98,99.98,True

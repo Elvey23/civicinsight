@@ -197,3 +197,13 @@ def test_sql_exercise_solutions_execute(db, settings):
     assert len(solutions) >= 3
     for name, sql in solutions.items():
         assert len(run_query(db, sql, query_params(settings))) > 0, name
+
+
+def test_seed_override_is_recorded_in_the_report(tmp_path, settings):
+    # Codex CX-06: the report must show the seed actually used, not the configured one.
+    from src.run_pipeline import run
+    run(settings, output_root=tmp_path, seed=123, verbose=False)
+    report = (tmp_path / "reports" / "data_quality_report.md").read_text(encoding="utf-8")
+    assert "Generator seed: 123" in report
+    assert f"Generator seed: {settings['seed']}" not in report
+    assert settings["seed"] != 123

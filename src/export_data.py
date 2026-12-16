@@ -124,9 +124,12 @@ def reconcile_kpis(results: dict[str, pd.DataFrame], clean: pd.DataFrame, raw: p
 
     python_completeness = metrics.completeness(raw, MANDATORY_COLUMNS).set_index("field")
     sql_completeness = results["rpt_field_completeness"].set_index("field")
+    # Numerator, denominator AND the reported percentage, so a wrong percentage can't be
+    # labelled reconciled just because the counts agree (Codex CX-04).
     for field in python_completeness.index:
-        add("completeness", f"{field} populated", python_completeness.at[field, "populated"],
-            sql_completeness.at[field, "populated"])
+        for column in ("populated", "total_rows", "completeness_pct"):
+            add("completeness", f"{field} {column}", python_completeness.at[field, column],
+                sql_completeness.at[field, column])
 
     return pd.DataFrame(rows)
 
@@ -135,7 +138,12 @@ def simulated_reporting_return(results: dict[str, pd.DataFrame], reconciliation:
                                settings: dict) -> pd.DataFrame:
     """A SIMULATED internal reporting return showing traceability and sign-off fields."""
     kpi = results["rpt_kpi_summary"].to_dict("records")[0]   # keeps integers as integers
-    overall = reconciliation[reconciliation["scope"] == "overall"].set_index("metric")["match"]
+    matches = {(r.scope, r.metric): bool(r.match) for r in reconciliation.itertuples(index=False)}
+
+    def rounded(value, digits):
+        # Unavailable (no eligible cases) stays blank rather than raising or becoming 0 (CX-11).
+        return None if value is None or pd.isna(value) else round(float(value), digits)
+
     completeness = results["rpt_field_completeness"].set_index("field")
     checks = results["q12_source_reconciliation"]
     source_ok = bool((checks["status"] == "PASS").all())
@@ -149,16 +157,20 @@ def simulated_reporting_return(results: dict[str, pd.DataFrame], reconciliation:
          "overdue_outstanding_at_snapshot", "rpt_kpi_summary"),
         ("CI-05", "Resolved within target", None if pd.isna(rate) else round(100 * rate, 1), "%",
          "within_target_rate", "rpt_kpi_summary"),
-        ("CI-06", "Average resolution time", round(float(kpi["avg_resolution_days"]), 1), "calendar days",
+        ("CI-06", "Average resolution time", rounded(kpi["avg_resolution_days"], 1), "calendar days",
          "avg_resolution_days", "rpt_kpi_summary"),
-        ("CI-07", "Median resolution time", float(kpi["median_resolution_days"]), "calendar days",
+        ("CI-07", "Median resolution time", rounded(kpi["median_resolution_days"], 1), "calendar days",
          "median_resolution_days", "rpt_kpi_summary"),
         ("CI-08", "Mandatory field completeness (raw extract)",
-         float(completeness.at["ALL MANDATORY FIELDS", "completeness_pct"]), "%", None, "rpt_field_completeness"),
+         rounded(completeness.at["ALL MANDATORY FIELDS", "completeness_pct"], 2), "%",
+         [("completeness", f"ALL MANDATORY FIELDS {c}") for c in ("populated", "total_rows", "completeness_pct")],
+         "rpt_field_completeness"),
     ]
     rows = []
     for code, name, value, unit, metric_key, source in lines:
-        reconciled = bool(overall.get(metric_key, True)) and source_ok
+        keys = metric_key if isinstance(metric_key, list) else [("overall", metric_key)]
+        # A metric with no reconciliation entry counts as NOT reconciled (CX-04).
+        reconciled = all(matches.get(key, False) for key in keys) and source_ok
         rows.append({
             "return_label": SIMULATED_LABEL,
             "reporting_period": f"{settings['period_start']} to {settings['period_end']}",

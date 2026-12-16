@@ -29,6 +29,10 @@ RAW_COLUMNS = [
     "target_days",
 ]
 
+# Characters treated as whitespace when trimming values and measuring completeness: space,
+# tab, line feed and carriage return. SQL uses the same four characters (Codex CX-07).
+WHITESPACE = " \t\n\r"
+
 # Every field except closed_date must always be populated. closed_date is
 # conditionally mandatory: required when, and only when, case_status is Closed.
 MANDATORY_COLUMNS = [c for c in RAW_COLUMNS if c != "closed_date"]

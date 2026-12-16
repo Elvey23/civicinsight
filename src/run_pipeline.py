@@ -29,7 +29,11 @@ from src.validate_data import validate
 
 def run(settings: dict | None = None, output_root: Path = PROJECT_ROOT, seed: int | None = None,
         verbose: bool = True) -> dict:
-    settings = settings or load_settings()
+    settings = dict(settings or load_settings())
+    if seed is not None:
+        # Resolve the effective seed once, so the generator and every report record the same
+        # value (Codex CX-06).
+        settings["seed"] = seed
     paths = Paths(Path(output_root))
     paths.ensure()
 
@@ -38,7 +42,7 @@ def run(settings: dict | None = None, output_root: Path = PROJECT_ROOT, seed: in
             print(message)
 
     log("[1/8] Verifying geography and generating the synthetic extract")
-    generated = generate(settings, paths, seed=seed)
+    generated = generate(settings, paths)
     wards = read_ward_reference(paths)
 
     log("[2/8] Standardising and removing exact duplicates")

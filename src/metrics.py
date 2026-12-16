@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from src.config import WHITESPACE
+
 
 def prepare(cases: pd.DataFrame) -> pd.DataFrame:
     """Return a copy with real date and numeric types (accepts text or typed input)."""
@@ -111,7 +113,7 @@ def completeness(raw: pd.DataFrame, mandatory_columns: list[str]) -> pd.DataFram
     total = len(raw)
     rows = []
     for column in mandatory_columns:
-        populated = int((raw[column].astype(str).str.strip() != "").sum())
+        populated = int((raw[column].astype(str).str.strip(WHITESPACE) != "").sum())
         rows.append({"field": column, "populated": populated, "total_rows": total,
                      "completeness_pct": round(100 * populated / total, 2) if total else None})
     overall_populated = sum(r["populated"] for r in rows)

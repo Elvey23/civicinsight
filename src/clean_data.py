@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.config import RAW_COLUMNS
+from src.config import RAW_COLUMNS, WHITESPACE
 
 UPPER_CASE_CODES = ["case_id", "ward_code"]
 CORRECTION_COLUMNS = ["source_row", "case_id", "field", "original_value", "corrected_value", "correction"]
@@ -47,7 +47,7 @@ def standardise(df: pd.DataFrame, settings: dict) -> tuple[pd.DataFrame, pd.Data
     canonical = canonical_values(settings)
     for column in RAW_COLUMNS:
         original = out[column]
-        value = original.str.strip()
+        value = original.str.strip(WHITESPACE)
         if column in UPPER_CASE_CODES:
             value = value.str.upper()
         if column in canonical:
@@ -55,9 +55,9 @@ def standardise(df: pd.DataFrame, settings: dict) -> tuple[pd.DataFrame, pd.Data
             value = value.map(lambda v, lookup=by_lower: lookup.get(v.casefold(), v))
         for index in out.index[value != original]:
             steps = []
-            if original[index].strip() != original[index]:
+            if original[index].strip(WHITESPACE) != original[index]:
                 steps.append("trimmed whitespace")
-            if original[index].strip() != value[index]:
+            if original[index].strip(WHITESPACE) != value[index]:
                 steps.append("standardised letter case")
             # case_id is standardised first (it is the first column), so the
             # logged case_id is always the corrected one.

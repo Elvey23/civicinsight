@@ -215,3 +215,70 @@ def test_stored_derived_fields_match_dates(pipeline_run):
     finally:
         conn.close()
     assert bad == 0
+
+
+# ------------------------------------------------ Codex CX-07: one whitespace policy
+def test_python_and_sql_agree_on_whitespace_only_values():
+    # Six raw rows. Only "x" is a real value; spaces, tabs, line breaks and a mix all count
+    # as blank. Expected populated = 1 for every field, worked out by hand.
+    values = ["", " ", "\t", "\n", " \t\r\n ", "x"]
+    raw = pd.DataFrame({column: values for column in MANDATORY_COLUMNS})
+    python = metrics.completeness(raw, MANDATORY_COLUMNS).set_index("field")
+    assert (python.loc[MANDATORY_COLUMNS, "populated"] == 1).all()
+
+    import sqlite3
+    conn = sqlite3.connect(":memory:")
+    conn.execute(f"CREATE TABLE stg_cases_raw ({', '.join(c + ' TEXT' for c in MANDATORY_COLUMNS)})")
+    conn.executemany(f"INSERT INTO stg_cases_raw VALUES ({','.join('?' * len(MANDATORY_COLUMNS))})",
+                     [[v] * len(MANDATORY_COLUMNS) for v in values])
+    sql = parse_named_queries(SQL_DIR / "reporting_queries.sql")["rpt_field_completeness"]
+    result = run_query(conn, sql, {}).set_index("field")
+    conn.close()
+    assert (result.loc[MANDATORY_COLUMNS, "populated"] == 1).all()
+    assert result.at["ALL MANDATORY FIELDS", "completeness_pct"] == \
+        python.at["ALL MANDATORY FIELDS", "completeness_pct"] == round(100 * 10 / 60, 2)
+
+
+# ------------------------------- Codex CX-04 and CX-11: simulated reporting return assurance
+def _return_inputs(pipeline_run):
+    tables = pipeline_run["paths"].tables_dir
+    results = {name: pd.read_csv(tables / f"{name}.csv")
+               for name in ("rpt_kpi_summary", "rpt_field_completeness", "q12_source_reconciliation")}
+    reconciliation = pd.read_csv(tables / "kpi_reconciliation.csv")
+    return results, reconciliation
+
+
+def test_completeness_percentage_itself_is_reconciled(pipeline_run):
+    _, reconciliation = _return_inputs(pipeline_run)
+    assert "ALL MANDATORY FIELDS completeness_pct" in set(reconciliation["metric"])
+
+
+def test_wrong_completeness_percentage_is_flagged_in_return(pipeline_run, settings):
+    from src.export_data import _same, simulated_reporting_return
+    results, reconciliation = _return_inputs(pipeline_run)
+    target = reconciliation["metric"] == "ALL MANDATORY FIELDS completeness_pct"
+    reconciliation.loc[target, "sql_value"] = 12.34           # deliberately wrong
+    reconciliation["match"] = [_same(p, s) for p, s in zip(reconciliation["python_value"],
+                                                            reconciliation["sql_value"])]
+    flagged = simulated_reporting_return(results, reconciliation, settings).set_index("metric_code")
+    assert flagged.at["CI-08", "python_sql_reconciled"] == "NO - investigate"
+    assert flagged.at["CI-01", "python_sql_reconciled"] == "Yes"   # control: others unaffected
+
+
+def test_metric_with_no_reconciliation_entry_is_not_claimed_reconciled(pipeline_run, settings):
+    from src.export_data import simulated_reporting_return
+    results, reconciliation = _return_inputs(pipeline_run)
+    reconciliation = reconciliation[reconciliation["metric"] != "avg_resolution_days"]
+    flagged = simulated_reporting_return(results, reconciliation, settings).set_index("metric_code")
+    assert flagged.at["CI-06", "python_sql_reconciled"] == "NO - investigate"
+
+
+def test_return_shows_blank_resolution_times_when_nothing_resolved(pipeline_run, settings):
+    from src.export_data import simulated_reporting_return
+    results, reconciliation = _return_inputs(pipeline_run)
+    results["rpt_kpi_summary"] = results["rpt_kpi_summary"].astype(object)
+    for column in ("avg_resolution_days", "median_resolution_days", "within_target_rate"):
+        results["rpt_kpi_summary"].loc[0, column] = None
+    returned = simulated_reporting_return(results, reconciliation, settings).set_index("metric_code")
+    for code in ("CI-05", "CI-06", "CI-07"):
+        assert pd.isna(returned.at[code, "value"])

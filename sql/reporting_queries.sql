@@ -230,17 +230,19 @@ ORDER BY c.rule_id;
 
 -- name: rpt_field_completeness
 -- Completeness of each mandatory field in the raw extract (all rows, before cleaning).
+-- A value counts as blank if it is empty after trimming spaces, tabs, line feeds and carriage
+-- returns: TRIM(x, chars) with the same four characters Python uses (src/config.WHITESPACE).
 WITH fields AS (
-    SELECT 'case_id' AS field, SUM(TRIM(COALESCE(case_id, '')) <> '') AS populated FROM stg_cases_raw
-    UNION ALL SELECT 'received_date',     SUM(TRIM(COALESCE(received_date, '')) <> '')     FROM stg_cases_raw
-    UNION ALL SELECT 'service_category',  SUM(TRIM(COALESCE(service_category, '')) <> '')  FROM stg_cases_raw
-    UNION ALL SELECT 'case_type',         SUM(TRIM(COALESCE(case_type, '')) <> '')         FROM stg_cases_raw
-    UNION ALL SELECT 'ward_code',         SUM(TRIM(COALESCE(ward_code, '')) <> '')         FROM stg_cases_raw
-    UNION ALL SELECT 'priority',          SUM(TRIM(COALESCE(priority, '')) <> '')          FROM stg_cases_raw
-    UNION ALL SELECT 'case_status',       SUM(TRIM(COALESCE(case_status, '')) <> '')       FROM stg_cases_raw
-    UNION ALL SELECT 'intervention_type', SUM(TRIM(COALESCE(intervention_type, '')) <> '') FROM stg_cases_raw
-    UNION ALL SELECT 'outcome',           SUM(TRIM(COALESCE(outcome, '')) <> '')           FROM stg_cases_raw
-    UNION ALL SELECT 'target_days',       SUM(TRIM(COALESCE(target_days, '')) <> '')       FROM stg_cases_raw
+    SELECT 'case_id' AS field, SUM(TRIM(COALESCE(case_id, ''), ' ' || char(9) || char(10) || char(13)) <> '') AS populated FROM stg_cases_raw
+    UNION ALL SELECT 'received_date',     SUM(TRIM(COALESCE(received_date, ''), ' ' || char(9) || char(10) || char(13)) <> '')     FROM stg_cases_raw
+    UNION ALL SELECT 'service_category',  SUM(TRIM(COALESCE(service_category, ''), ' ' || char(9) || char(10) || char(13)) <> '')  FROM stg_cases_raw
+    UNION ALL SELECT 'case_type',         SUM(TRIM(COALESCE(case_type, ''), ' ' || char(9) || char(10) || char(13)) <> '')         FROM stg_cases_raw
+    UNION ALL SELECT 'ward_code',         SUM(TRIM(COALESCE(ward_code, ''), ' ' || char(9) || char(10) || char(13)) <> '')         FROM stg_cases_raw
+    UNION ALL SELECT 'priority',          SUM(TRIM(COALESCE(priority, ''), ' ' || char(9) || char(10) || char(13)) <> '')          FROM stg_cases_raw
+    UNION ALL SELECT 'case_status',       SUM(TRIM(COALESCE(case_status, ''), ' ' || char(9) || char(10) || char(13)) <> '')       FROM stg_cases_raw
+    UNION ALL SELECT 'intervention_type', SUM(TRIM(COALESCE(intervention_type, ''), ' ' || char(9) || char(10) || char(13)) <> '') FROM stg_cases_raw
+    UNION ALL SELECT 'outcome',           SUM(TRIM(COALESCE(outcome, ''), ' ' || char(9) || char(10) || char(13)) <> '')           FROM stg_cases_raw
+    UNION ALL SELECT 'target_days',       SUM(TRIM(COALESCE(target_days, ''), ' ' || char(9) || char(10) || char(13)) <> '')       FROM stg_cases_raw
 )
 SELECT field,
        populated,
