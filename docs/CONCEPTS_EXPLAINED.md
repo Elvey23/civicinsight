@@ -17,7 +17,7 @@ and put it somewhere designed for analysis.
 | Step | In this project | File |
 | --- | --- | --- |
 | Extract | A simulated case-management export: 5,082 rows, deliberately including bad records | `src/generate_data.py` → `data/raw/cases_raw.csv` |
-| Transform | Tidy formatting, remove exact duplicates, check 11 rules, quarantine failures, derive resolution days | `src/clean_data.py`, `src/validate_data.py` |
+| Transform | Tidy formatting, remove exact duplicates, check 13 rules, quarantine failures, derive resolution days | `src/clean_data.py`, `src/validate_data.py` |
 | Load | Write accepted cases into a SQLite star schema | `src/build_database.py` |
 | (then) Analyse and export | Run the SQL, compare it with Python, write CSVs for Excel, Power BI and QGIS | `src/export_data.py`, `src/metrics.py` |
 
@@ -30,7 +30,7 @@ can be traced to its source.
 
 ## 2. Data validation and quarantine
 
-**Validation** means checking every record against written rules (the 11 rules are listed in
+**Validation** means checking every record against written rules (the 13 rules are listed in
 `dq_rule_catalogue`, for example DQ06 "ward code not in the official ONS list"). Each record
 then gets one of three treatments:
 

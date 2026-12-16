@@ -7,6 +7,8 @@ rule ID, so rule IDs are ordered from most to least fundamental.
 """
 from __future__ import annotations
 
+import re
+
 import pandas as pd
 
 from src.config import MANDATORY_COLUMNS
@@ -24,6 +26,8 @@ RULES = [
     ("DQ09", "closure_before_receipt", "closed_date is earlier than received_date."),
     ("DQ10", "status_closure_inconsistent", "case_status, closed_date and outcome contradict each other."),
     ("DQ11", "date_outside_extract", "received_date is outside the reporting period, or a date is after the snapshot."),
+    ("DQ12", "invalid_case_id_format", "case_id is not the configured prefix followed by six digits."),
+    ("DQ13", "target_not_in_catalogue", "target_days is a valid number but not the catalogue target for the service and priority."),
 ]
 RULE_NAMES = {rule_id: name for rule_id, name, _ in RULES}
 FAILURE_COLUMNS = ["source_row", "case_id", "rule_id", "rule_name", "field", "value"]
@@ -91,6 +95,17 @@ def evaluate_rules(df: pd.DataFrame, settings: dict, ward_codes: set[str]) -> pd
 
     record("DQ11", received.notna() & ((received < period_start) | (received > snapshot)), "received_date")
     record("DQ11", closed.notna() & (closed > snapshot), "closed_date")
+
+    id_pattern = re.escape(settings["case_id_prefix"]) + r"\d{6}"
+    record("DQ12", ~blank["case_id"] & ~df["case_id"].str.fullmatch(id_pattern), "case_id")
+
+    # Only checked when service, priority and target are otherwise valid, so each record's
+    # earlier, more fundamental failure stays its primary reason.
+    targets = {(s["name"], p): str(days) for s in settings["services"] for p, days in s["target_days"].items()}
+    expected = pd.Series([targets.get((s, p)) for s, p in zip(df["service_category"], df["priority"])],
+                         index=df.index)
+    comparable = expected.notna() & whole_number & positive
+    record("DQ13", comparable & (df["target_days"].str.lstrip("0") != expected), "target_days")
 
     result = pd.concat(failures, ignore_index=True)
     return result.sort_values(["source_row", "rule_id", "field"], ignore_index=True)

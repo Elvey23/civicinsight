@@ -42,7 +42,7 @@ that accuracy.
 
 **Interview explanation (about 30 seconds).** "I treated the extract as read-only and gave every
 row a source reference. Formatting issues that couldn't change meaning were corrected and
-logged. Exact duplicates were removed. Anything else that failed one of eleven validation rules
+logged. Exact duplicates were removed. Anything else that failed one of thirteen validation rules
 was quarantined with its reasons, not deleted or guessed. Every run reconciles: raw rows equal
 accepted plus quarantined plus duplicates removed."
 

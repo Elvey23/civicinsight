@@ -50,6 +50,8 @@ failed rule with the lowest ID. A record can fail more than one rule.
 | DQ09 | closure_before_receipt | 8 | 8 |
 | DQ10 | status_closure_inconsistent | 9 | 9 |
 | DQ11 | date_outside_extract | 4 | 4 |
+| DQ12 | invalid_case_id_format | 0 | 0 |
+| DQ13 | target_not_in_catalogue | 0 | 0 |
 
 ## 4. Completeness of mandatory fields (raw extract, before cleaning)
 

@@ -8,7 +8,7 @@ evidence.
 | --- | --- | --- | --- |
 | 1 | Reproducible dataset with a fixed, configurable seed | PASS | `test_same_seed_gives_identical_files`, `test_different_seed_gives_different_data` |
 | 2 | About 5,000 valid unique cases | PASS | 5,000 accepted. `test_pipeline_summary`, `test_valid_case_count_and_unique_ids` |
-| 3 | Working validation and transparent defect handling | PASS | 11 rules. Quarantine matches the injected defects exactly (`test_quarantine_matches_injected_defects_exactly`). `reports/data_quality_report.md` |
+| 3 | Working validation and transparent defect handling | PASS | 13 rules. Quarantine matches the injected defects exactly (`test_quarantine_matches_injected_defects_exactly`). `reports/data_quality_report.md` |
 | 4 | Raw data retained unchanged | PASS | `test_raw_extract_is_never_modified`. `stg_cases_raw` holds the raw values. |
 | 5 | SQLite operational with enforced integrity | PASS | `test_referential_integrity`, `test_database_rejects_invalid_rows` (8 cases) |
 | 6 | Required SQL executes | PASS | `test_every_named_query_executes` (20 queries), `test_sql_exercise_solutions_execute` |

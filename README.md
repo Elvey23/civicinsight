@@ -32,7 +32,7 @@ ONS ward boundaries ──┤
   generate_data.py → data/raw/cases_raw.csv  (5,000 valid cases + 82 deliberately defective rows)
                       ▼
   clean_data.py      standardise whitespace/case (logged) · remove exact duplicates
-  validate_data.py   11 rules → accepted | quarantined (with reasons)
+  validate_data.py   13 rules → accepted | quarantined (with reasons)
                       ▼
   build_database.py → SQLite star schema with enforced keys and constraints
                       ▼
@@ -81,7 +81,7 @@ KPI definitions: [docs/KPI_DEFINITIONS.md](docs/KPI_DEFINITIONS.md).
 
 ## Quality assurance
 
-- **Validation:** 11 rules, including missing mandatory values, conflicting duplicate IDs, impossible dates, invalid ward/service/case type, closure before receipt, status contradictions and dates after the snapshot. Failing records are quarantined with every reason recorded. Nothing is silently dropped or guessed.
+- **Validation:** 13 rules, including missing mandatory values, conflicting duplicate IDs, impossible dates, invalid ward/service/case type, closure before receipt, status contradictions and dates after the snapshot. Failing records are quarantined with every reason recorded. Nothing is silently dropped or guessed.
 - **Independent verification:** the generator writes a defect manifest that only the tests read. The tests confirm validation catches exactly the 67 injected defects. KPIs are checked against fixtures calculated by hand, so tests never just compare two implementations that could share a bug.
 - **Reconciliation:** raw = accepted + quarantined + duplicates removed. Opening + received − resolved = cases open at period end. Ward, service and month totals equal the overall total.
 - Report: [reports/data_quality_report.md](reports/data_quality_report.md) is generated from each run.

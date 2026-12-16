@@ -87,6 +87,8 @@ independently that validation catches exactly what was injected.
 | DQ09 | closure_before_receipt | `closed_date` < `received_date` |
 | DQ10 | status_closure_inconsistent | Status, closure date and outcome contradict each other |
 | DQ11 | date_outside_extract | Received outside the period, or any date after the snapshot |
+| DQ12 | invalid_case_id_format | `case_id` is not `CI25-` followed by six digits |
+| DQ13 | target_not_in_catalogue | Target is a valid number but not the catalogue target for the service and priority (only checked when service, priority and target are otherwise valid) |
 
 **Corrected, not rejected:** surrounding whitespace, and letter case where the value matches
 a valid value apart from case (e.g. `e05011361` → `E05011361`, `HIGH` → `High`).

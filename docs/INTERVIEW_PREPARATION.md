@@ -26,7 +26,7 @@ Speak to each point in a sentence or two. The source is in brackets.
 1. **Problem:** managers need trusted figures on demand, backlog and timeliness (`README.md`).
 2. **Architecture:** extract, then validate and quarantine, then the star schema, then SQL KPIs, then exports (`docs/CONCEPTS_EXPLAINED.md` §1).
 3. **Why SQLite:** free, reproducible, real constraints. The trade-off is that it is single-user (CONCEPTS §9).
-4. **Data quality:** 11 rules; correct, remove or quarantine; 5,082 = 5,000 + 67 + 15 (CONCEPTS §2).
+4. **Data quality:** 13 rules; correct, remove or quarantine; 5,082 = 5,000 + 67 + 15 (CONCEPTS §2).
 5. **KPIs:** defined first; received date vs closed date; unavailable rather than zero; outstanding at the snapshot (`docs/KPI_DEFINITIONS.md`).
 6. **Reconciliation:** Python vs SQL (160 checks); backlog flow vs case method; the Reconciliation sheet in the Excel workbook.
 7. **GIS:** official ONS December 2025 ward codes; counts are raw and not risk (`gis/GEOGRAPHY_SOURCES.md`).

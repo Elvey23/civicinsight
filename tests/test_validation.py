@@ -164,3 +164,26 @@ def test_raw_extract_is_never_modified(pipeline_run, settings):
     standardised, _ = standardise(raw, settings)
     remove_exact_duplicates(standardised)
     assert hashlib.sha256(paths.raw_cases.read_bytes()).hexdigest() == before
+
+
+# --------------------------------------------- Codex CX-02: ID format and catalogue target
+def test_malformed_ids_and_wrong_catalogue_targets_are_quarantined(settings, tmp_path):
+    # Environmental Crime / Medium has a catalogue target of 7 days (docs/DATA_DICTIONARY.md).
+    header = "case_id,received_date,closed_date,service_category,case_type,ward_code,priority,case_status,intervention_type,outcome,target_days"
+    base = "2025-03-01,2025-03-05,Environmental Crime,Fly-tipping,E05011368,Medium,Closed,Advice,Compliance achieved"
+    rows = {
+        "CI25-950001": (f"CI25-950001,{base},7", None),         # valid control
+        "BAD":         (f"BAD,{base},7", "DQ12"),               # malformed reference
+        "CI25-95002":  (f"CI25-95002,{base},7", "DQ12"),        # five digits, not six
+        "CI25-950003": (f"CI25-950003,{base},999", "DQ13"),     # positive but not the catalogue target
+        "CI25-950004": (f"CI25-950004,{base},14", "DQ13"),      # another service's target
+        "CI25-950005": (f"CI25-950005,{base},0", "DQ08"),       # invalid number stays DQ08, not DQ13
+    }
+    path = tmp_path / "cx02.csv"
+    path.write_text(header + "\n" + "\n".join(r for r, _ in rows.values()) + "\n")
+    wards = {w["ward_code"] for w in load_official_wards(settings)}
+    accepted, quarantined, failures = validate(read_raw(path), settings, wards)
+    assert set(accepted["case_id"]) == {"CI25-950001"}
+    primary = dict(zip(quarantined["case_id"], quarantined["primary_rule_id"]))
+    assert primary == {cid: rule for cid, (_, rule) in rows.items() if rule}
+    assert "DQ13" not in set(failures.loc[failures["case_id"] == "CI25-950005", "rule_id"])
