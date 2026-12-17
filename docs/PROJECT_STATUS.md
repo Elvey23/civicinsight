@@ -1,6 +1,6 @@
 # Project status
 
-**Last updated:** 17 December 2026 (all 11 Codex review findings fixed; 140 tests pass)
+**Last updated:** 17 December 2026 (CI workflow, README charts and ward map preview, Project at a glance; 148 tests pass)
 **Current phase:** Phase 3 AI implementation complete; your Excel exercises are next. Phase 4 (Power BI) is **deferred** until a Windows PC is available. Phase 5 (QGIS) is ready for you to start.
 **Target completion:** before 27 December 2026. **Application deadline:** 3 January 2027, 23:59.
 
@@ -55,7 +55,7 @@ These figures are **synthetic** and describe the simulation only.
 ## Tests
 
 Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
-Result: **140 passed, 0 failed** (about 8 s), 17 Dec 2026, after the Codex fixes (+17 fix tests, each failing without its fix, and 1 link check for the new findings doc). Earlier: 122 (review brief and link checks), 97, then 89. Two consecutive pipeline runs produced a byte-identical workbook.
+Result: **148 passed, 0 failed** (about 11 s), 17 Dec 2026, after adding `tests/test_visuals.py` (+8). GitHub Actions (`.github/workflows/tests.yml`) runs pytest on every push; it has not run yet because nothing has been pushed. README visuals in `docs/images/` are drawn by `src/build_visuals.py` (D33). The ward map is a Python preview, not the Phase 5 QGIS deliverable. Earlier on 17 Dec: 140.
 (15 Dec 2026, before Phase 3: 79 passed.)
 
 **Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
