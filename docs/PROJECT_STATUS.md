@@ -55,7 +55,7 @@ These figures are **synthetic** and describe the simulation only.
 ## Tests
 
 Command: `.venv/bin/python -m src.run_pipeline` (pipeline, then pytest)
-Result: **148 passed, 0 failed** (about 11 s), 17 Dec 2026, after adding `tests/test_visuals.py` (+8). GitHub Actions (`.github/workflows/tests.yml`) runs pytest on every push; it has not run yet because nothing has been pushed. README visuals in `docs/images/` are drawn by `src/build_visuals.py` (D33). The ward map is a Python preview, not the Phase 5 QGIS deliverable. Earlier on 17 Dec: 140.
+Result: **148 passed, 0 failed** (about 11 s), 17 Dec 2026, after adding `tests/test_visuals.py` (+8). GitHub Actions (`.github/workflows/tests.yml`) runs pytest on every push; first run passed on ubuntu-latest with Python 3.14 (run 49951012915, commit ed7740d, 17 Dec 2026), so the suite also passes on Linux. README visuals in `docs/images/` are drawn by `src/build_visuals.py` (D33). The ward map is a Python preview, not the Phase 5 QGIS deliverable. Earlier on 17 Dec: 140.
 (15 Dec 2026, before Phase 3: 79 passed.)
 
 **Clean-clone reproduction (15 Dec 2026):** `git clone` of the local repository into a temporary folder,
