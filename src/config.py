@@ -117,6 +117,10 @@ class Paths:
     def reports_dir(self) -> Path:
         return self.root / "reports"
 
+    @property
+    def images_dir(self) -> Path:
+        return self.root / "docs" / "images"
+
     def ensure(self) -> None:
         for folder in (self.raw_dir, self.processed_dir, self.model_dir, self.gis_dir,
                        self.ward_reference.parent, self.tables_dir, self.reports_dir):

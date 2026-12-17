@@ -44,13 +44,14 @@ ONS ward boundaries ──┤
   build_workbook.py → excel/civicinsight_workbook.xlsx (live formulas, charts, reconciliation sheet)
                       ▼
   build_report_evidence.py → reports/management_report_evidence.md (observations only)
+  build_visuals.py   → docs/images/*.png (README charts, ward map preview)
                       ▼
   pytest             122 automated tests
 ```
 
 ## Tech stack
 
-Python 3.14 · pandas · SQLite (standard `sqlite3`) · pytest · openpyxl · Excel · Power BI *(deferred: needs Windows)* · QGIS *(pending)* · Git
+Python 3.14 · pandas · matplotlib · SQLite (standard `sqlite3`) · pytest · openpyxl · Excel · Power BI *(deferred: needs Windows)* · QGIS *(pending)* · Git
 
 ## Data model
 
@@ -96,6 +97,21 @@ Interpretation and recommendations belong in
 [reports/management_insight_report.md](reports/management_insight_report.md), which is in progress and written by Elvis.
 Patterns in the data were deliberately configured (see decision D14), so any "finding"
 rediscovers a simulation parameter and is presented as such.
+
+The charts below are drawn by `src/build_visuals.py` from the pipeline outputs on every run.
+
+![Cases received and resolved each month, with month-end backlog](docs/images/kpi_monthly_flow.png)
+
+![Resolved within target, by service](docs/images/kpi_target_by_service.png)
+
+![Overdue open cases at 31 December 2025, by service](docs/images/kpi_overdue_by_service.png)
+
+**Ward map (Python preview; QGIS map in progress).** Synthetic case counts on the official ONS
+December 2025 boundaries for Manchester's 32 wards. Wards were assigned at random and the counts
+are not adjusted for population, so the map shows nothing about real wards. The QGIS map (Phase 5)
+is Elvis's own work and will replace this preview.
+
+<img src="docs/images/ward_choropleth_preview.png" alt="Python preview choropleth of synthetic cases received by ward, Manchester" width="480">
 
 ## Limitations
 
